@@ -1,0 +1,82 @@
+// Import required modules
+const { sequelize } = require('../database/models');
+const fs = require('fs');
+const path = require('path');
+
+// Set up environment variables for testing
+process.env.NODE_ENV = 'test';
+process.env.PORT = '3001';
+process.env.JWT_SECRET = 'test-secret';
+process.env.SESSION_SECRET = 'test-session-secret';
+
+// Suppress SQLite warnings
+const originalWarn = console.warn;
+console.warn = (message, ...args) => {
+  if (typeof message === 'string' && 
+      (message.includes('SQLite does not support') || 
+       message.includes('Check: https://www.sqlite.org/datatype3'))) {
+    return;
+  }
+  originalWarn(message, ...args);
+};
+
+// Ensure the uploads directory exists for tests
+const uploadsDir = path.join(__dirname, '../public/uploads/test');
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
+// Create a test image file for upload tests
+const testImagePath = path.join(__dirname, 'fixtures/test-product.jpg');
+const fixturesDir = path.dirname(testImagePath);
+
+if (!fs.existsSync(fixturesDir)) {
+  fs.mkdirSync(fixturesDir, { recursive: true });
+}
+
+if (!fs.existsSync(testImagePath)) {
+  // Create a simple 1x1 pixel JPEG
+  const buffer = Buffer.from([
+    0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01,
+    0x00, 0x01, 0x00, 0x00, 0xFF, 0xDB, 0x00, 0x43, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0xFF, 0xC0, 0x00, 0x0B, 0x08, 0x00, 0x01, 0x00,
+    0x01, 0x01, 0x01, 0x11, 0x00, 0xFF, 0xC4, 0x00, 0x14, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xDA, 0x00, 0x08, 0x01,
+    0x01, 0x00, 0x00, 0x3F, 0x00, 0x3F, 0xFF, 0xD9
+  ]);
+  
+  fs.writeFileSync(testImagePath, buffer);
+}
+
+// Set up environment variables for testing
+process.env.NODE_ENV = 'test';
+process.env.PORT = '3001';
+process.env.SESSION_SECRET = 'test-session-secret';
+process.env.JWT_SECRET = 'test-jwt-secret';
+process.env.DB_STORAGE = ':memory:';
+process.env.DB_DIALECT = 'sqlite';
+
+// Sync the database before running tests
+beforeAll(async () => {
+  try {
+    // Force sync all models
+    await sequelize.sync({ force: true });
+    console.log('Test database synced successfully');
+  } catch (error) {
+    console.error('Failed to sync test database:', error);
+    throw error;
+  }
+});
+
+afterAll(async () => {
+  try {
+    // Close the database connection
+    await sequelize.close();
+  } catch (error) {
+    console.error('Error closing database connection:', error);
+  }
+});

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Producto - Aurora Clothing</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/product-detail.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="/">Aurora</a>
+            </div>
+            <div class="nav-links">
+                <a href="/">Inicio</a>
+                <a href="/products">Productos</a>
+                <a href="#">Novedades</a>
+                <a href="#">Ofertas</a>
+            </div>
+            <div class="nav-actions">
+                <a href="/login" class="btn-login">Iniciar Sesión</a>
+                <a href="/register" class="btn-register">Registrarse</a>
+                <a href="/cart" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="product-detail-container">
+        <div class="breadcrumb">
+            <a href="/">Inicio</a> &gt; 
+            <a href="/products">Productos</a> &gt; 
+            <span>Detalle del Producto</span>
+        </div>
+
+        <div class="product-detail">
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img id="mainImage" src="/images/products/product1.jpg" alt="Producto">
+                </div>
+                <div class="thumbnail-container">
+                    <div class="thumbnail active">
+                        <img src="/images/products/product1.jpg" alt="Vista 1" onclick="changeImage(this)">
+                    </div>
+                    <div class="thumbnail">
+                        <img src="/images/products/product1-2.jpg" alt="Vista 2" onclick="changeImage(this)">
+                    </div>
+                    <div class="thumbnail">
+                        <img src="/images/products/product1-3.jpg" alt="Vista 3" onclick="changeImage(this)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-info">
+                <h1 id="productName">Camiseta Básica</h1>
+                <div class="product-meta">
+                    <span class="product-sku">SKU: AUR001</span>
+                    <span class="product-stock in-stock">En stock</span>
+                </div>
+                <div class="product-price">
+                    <span class="current-price">$49.99</span>
+                    <span class="original-price">$59.99</span>
+                    <span class="discount">16% OFF</span>
+                </div>
+                
+                <div class="product-description">
+                    <p>Camiseta básica de algodón 100% orgánico. Corte clásico, cuello redondo y manga corta. Ideal para cualquier ocasión.</p>
+                    
+                    <div class="product-attributes">
+                        <div class="attribute">
+                            <span class="attribute-label">Color:</span>
+                            <div class="color-options">
+                                <span class="color-option active" style="background-color: #000000;" data-color="Negro"></span>
+                                <span class="color-option" style="background-color: #ffffff; border: 1px solid #ddd;" data-color="Blanco"></span>
+                                <span class="color-option" style="background-color: #e74c3c;" data-color="Rojo"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="attribute">
+                            <label for="size">Talla:</label>
+                            <select id="size" class="size-selector">
+                                <option value="">Selecciona una talla</option>
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                            </select>
+                        </div>
+                        
+                        <div class="attribute">
+                            <label for="quantity">Cantidad:</label>
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" onclick="updateQuantity(-1)">-</button>
+                                <input type="number" id="quantity" value="1" min="1" max="10">
+                                <button class="quantity-btn" onclick="updateQuantity(1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn-add-to-cart" onclick="addToCart()">
+                            <i class="fas fa-shopping-cart"></i> Añadir al carrito
+                        </button>
+                        <button class="btn-wishlist">
+                            <i class="far fa-heart"></i> Añadir a favoritos
+                        </button>
+                    </div>
+                    
+                    <div class="product-shipping">
+                        <div class="shipping-info">
+                            <i class="fas fa-truck"></i>
+                            <div>
+                                <strong>Envío gratis</strong> en compras superiores a $10.000
+                                <div class="shipping-detail">Recíbelo en 2-4 días hábiles</div>
+                            </div>
+                        </div>
+                        <div class="shipping-info">
+                            <i class="fas fa-undo"></i>
+                            <div>
+                                <strong>Devolución gratuita</strong>
+                                <div class="shipping-detail">30 días para devoluciones</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="product-tabs">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab('description')">Descripción</button>
+                <button class="tab-btn" onclick="openTab('details')">Detalles</button>
+                <button class="tab-btn" onclick="openTab('reviews')">Opiniones</button>
+            </div>
+            
+            <div id="description" class="tab-content" style="display: block;">
+                <h3>Descripción del Producto</h3>
+                <p>Nuestra camiseta básica está confeccionada con algodón 100% orgánico de la más alta calidad, ofreciendo una suavidad y comodidad inigualables. El corte clásico y el cuello redondo la convierten en una prenda versátil que se adapta a cualquier ocasión, ya sea para un look casual o para combinar con prendas más formales.</p>
+                <p>Características principales:</p>
+                <ul>
+                    <li>100% algodón orgánico</li>
+                    <li>Corte clásico</li>
+                    <li>Cuello redondo</li>
+                    <li>Manga corta</li>
+                    <li>Costuras reforzadas</li>
+                    <li>Lavable a máquina</li>
+                </ul>
+            </div>
+            
+            <div id="details" class="tab-content">
+                <h3>Detalles del Producto</h3>
+                <table class="details-table">
+                    <tr>
+                        <th>Material</th>
+                        <td>100% Algodón orgánico</td>
+                    </tr>
+                    <tr>
+                        <th>Origen</th>
+                        <td>Confeccionado en Argentina</td>
+                    </tr>
+                    <tr>
+                        <th>Cuidados</th>
+                        <td>Lavado a máquina a 30°C. No usar lejía. Planchar a temperatura media. No secar en secadora.</td>
+                    </tr>
+                    <tr>
+                        <th>Medidas</th>
+                        <td>
+                            <strong>Talla S:</strong> Pecho: 96cm, Largo: 66cm, Hombro: 42cm, Manga: 19cm<br>
+                            <strong>Talla M:</strong> Pecho: 101cm, Largo: 68cm, Hombro: 44cm, Manga: 20cm<br>
+                            <strong>Talla L:</strong> Pecho: 106cm, Largo: 70cm, Hombro: 46cm, Manga: 21cm<br>
+                            <strong>Talla XL:</strong> Pecho: 114cm, Largo: 73cm, Hombro: 49cm, Manga: 22cm
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div id="reviews" class="tab-content">
+                <h3>Opiniones de Clientes</h3>
+                <div class="review-summary">
+                    <div class="average-rating">
+                        <div class="rating-stars">
+                            ★★★★★
+                            <span>4.8/5.0</span>
+                        </div>
+                        <div class="rating-count">Basado en 24 opiniones</div>
+                    </div>
+                    <button class="btn-write-review">Escribir una opinión</button>
+                </div>
+                
+                <div class="reviews-list">
+                    <div class="review">
+                        <div class="review-header">
+                            <div class="reviewer">María G.</div>
+                            <div class="review-date">15/08/2023</div>
+                            <div class="review-rating">★★★★★</div>
+                        </div>
+                        <h4>¡Me encanta!</h4>
+                        <p>La calidad es excelente, la tela es muy suave y el corte es perfecto. ¡La recomiendo totalmente!</p>
+                    </div>
+                    
+                    <div class="review">
+                        <div class="review-header">
+                            <div class="reviewer">Carlos M.</div>
+                            <div class="review-date">02/08/2023</div>
+                            <div class="review-rating">★★★★☆</div>
+                        </div>
+                        <h4>Buena relación calidad-precio</h4>
+                        <p>Buena camiseta por el precio. La talla es la correcta y el color es exactamente como en la foto.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <section class="related-products">
+            <h2>Productos Relacionados</h2>
+            <div class="related-products-grid">
+                <!-- Related products will be dynamically inserted here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SOBRE NOSOTROS</h3>
+                <p>Aurora es tu tienda de moda online con las últimas tendencias en ropa y accesorios.</p>
+            </div>
+            <div class="footer-section">
+                <h3>CONTACTO</h3>
+                <p>Email: info@aurora.com</p>
+                <p>Teléfono: +54 11 1234-5678</p>
+            </div>
+            <div class="footer-section">
+                <h3>SÍGUENOS</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Aurora Clothing. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="/js/product-detail.js"></script>
+</body>
+</html>

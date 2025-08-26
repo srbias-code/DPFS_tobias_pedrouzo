@@ -1,0 +1,231 @@
+<%- include('../layouts/main-layout', {
+    title: 'Crear Cuenta - Aurora',
+    activePage: 'register',
+    styles: ['/css/auth.css']
+}) %>
+
+<main class="auth-page">
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>Crear Cuenta</h1>
+            <p>Únete a Aurora y descubre las últimas tendencias en moda</p>
+        </div>
+
+        <% if (req.flash('error').length > 0) { %>
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>
+                <%= req.flash('error')[0] %>
+            </div>
+        <% } %>
+
+        <% if (req.flash('success').length > 0) { %>
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <%= req.flash('success')[0] %>
+            </div>
+        <% } %>
+
+        <div class="social-login">
+            <a href="/auth/google" class="btn btn-outline social-btn">
+                <img src="/images/google-icon.svg" alt="Google" class="social-icon">
+                Registrarse con Google
+            </a>
+            <a href="/auth/facebook" class="btn btn-outline social-btn">
+                <i class="fab fa-facebook-f"></i>
+                Registrarse con Facebook
+            </a>
+        </div>
+
+        <div class="divider">
+            <span>o regístrate con tu correo</span>
+        </div>
+
+        <form action="/users/register" method="POST" class="auth-form needs-validation" id="register-form" enctype="multipart/form-data" novalidate>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="firstName">Nombre</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="firstName" 
+                                name="firstName" 
+                                value="<%= formData && formData.firstName || '' %>"
+                                required
+                            >
+                        </div>
+                        <div class="invalid-feedback">
+                            Por favor ingresa tu nombre
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="lastName">Apellido</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="lastName" 
+                                name="lastName" 
+                                value="<%= formData && formData.lastName || '' %>"
+                                required
+                            >
+                        </div>
+                        <div class="invalid-feedback">
+                            Por favor ingresa tu apellido
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-envelope"></i>
+                    <input 
+                        type="email" 
+                        class="form-control" 
+                        id="email" 
+                        name="email" 
+                        value="<%= formData && formData.email || '' %>"
+                        required
+                    >
+                </div>
+                <div class="invalid-feedback">
+                    Por favor ingresa un correo electrónico válido
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input 
+                        type="password" 
+                        class="form-control" 
+                        id="password" 
+                        name="password" 
+                        required
+                        minlength="8"
+                    >
+                    <button type="button" class="toggle-password" data-target="password">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+                <div class="invalid-feedback">
+                    La contraseña debe tener al menos 8 caracteres
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirmar Contraseña</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input 
+                        type="password" 
+                        class="form-control" 
+                        id="confirmPassword" 
+                        name="confirmPassword" 
+                        required
+                        minlength="8"
+                    >
+                    <button type="button" class="toggle-password" data-target="confirmPassword">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+                <div class="invalid-feedback">
+                    Las contraseñas no coinciden
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Foto de perfil (opcional)</label>
+                <input 
+                    type="file" 
+                    class="form-control" 
+                    id="image" 
+                    name="image" 
+                    accept="image/*"
+                >
+                <small class="form-text text-muted">Formatos aceptados: JPG, PNG, GIF. Tamaño máximo: 2MB</small>
+                <div class="invalid-feedback">
+                    El archivo debe ser una imagen (JPG, PNG, GIF) y pesar menos de 2MB
+                </div>
+            </div>
+
+            <div class="form-check mb-4">
+                <input 
+                    type="checkbox" 
+                    class="form-check-input" 
+                    id="terms" 
+                    name="terms" 
+                    required
+                    <% if (formData && formData.terms) { %>checked<% } %>
+                >
+                <label class="form-check-label" for="terms">
+                    Acepto los <a href="/terminos" target="_blank">Términos y Condiciones</a> y la 
+                    <a href="/privacidad" target="_blank">Política de Privacidad</a>
+                </label>
+                <div class="invalid-feedback">
+                    Debes aceptar los términos y condiciones
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                <span class="button-text">Crear cuenta</span>
+                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>¿Ya tienes una cuenta? <a href="/users/login">Inicia sesión</a></p>
+        </div>
+    </div>
+
+    <div class="auth-image">
+        <img src="/images/register-bg.jpg" alt="Moda Aurora">
+        <div class="auth-overlay">
+            <h2>Colección Exclusiva</h2>
+            <p>Regístrate ahora y obtén un 10% de descuento en tu primera compra</p>
+        </div>
+    </div>
+</main>
+
+<!-- Include validation script -->
+<script src="/js/validations/register.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Toggle password visibility
+    const togglePasswordBtns = document.querySelectorAll('.toggle-password');
+    
+    togglePasswordBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            const passwordInput = document.getElementById(targetId);
+            if (passwordInput) {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.querySelector('i').classList.toggle('fa-eye');
+                this.querySelector('i').classList.toggle('fa-eye-slash');
+            }
+        });
+    });
+
+    // Form submission
+    const form = document.getElementById('register-form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            form.classList.add('was-validated');
+        });
+    }
+});
+</script>

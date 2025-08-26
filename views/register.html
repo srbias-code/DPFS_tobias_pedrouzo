@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Aurora</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../images/favicon.ico" type="image/x-icon">
+    <style>
+        /* Estilos específicos para la página de registro */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 0 4rem;
+            background-color: var(--light-gray);
+        }
+        
+        .auth-container {
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .auth-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        
+        .auth-logo span {
+            color: var(--accent-color);
+        }
+        
+        .auth-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .auth-subtitle {
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--dark-gray);
+        }
+        
+        .input-with-icon .form-control {
+            padding-left: 45px;
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .form-footer p {
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+        }
+        
+        .btn-auth {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-google {
+            background-color: #fff;
+            color: #757575;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-google:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: var(--dark-gray);
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .divider::before {
+            margin-right: 1rem;
+        }
+        
+        .divider::after {
+            margin-left: 1rem;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--dark-gray);
+        }
+        
+        .login-link a {
+            color: var(--accent-color);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            color: var(--error);
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+        
+        .form-control.error {
+            border-color: var(--error);
+        }
+        
+        /* Estilos para el checkbox de términos y condiciones */
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin: 1.5rem 0;
+        }
+        
+        .terms-checkbox input[type="checkbox"] {
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .terms-checkbox label {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            line-height: 1.5;
+        }
+        
+        .terms-checkbox a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .terms-checkbox a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 576px) {
+            .auth-card {
+                padding: 1.5rem;
+                margin: 0 1rem;
+            }
+            
+            .auth-page {
+                padding: 4rem 0 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div id="header">
+        <!-- El header se cargará aquí con JavaScript -->
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <a href="index.html" class="auth-logo">Aurora<span>.</span></a>
+                    <h1 class="auth-title">Crear una cuenta</h1>
+                    <p class="auth-subtitle">Únete a Aurora y descubre una nueva forma de vestir</p>
+                </div>
+                
+                <form id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label for="fullName">Nombre completo</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="fullName" class="form-control" placeholder="Ej: María González" required>
+                        </div>
+                        <div class="error-message" id="nameError">Por favor ingresa tu nombre completo</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" class="form-control" placeholder="tucorreo@ejemplo.com" required>
+                        </div>
+                        <div class="error-message" id="emailError">Por favor ingresa un correo electrónico válido</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" class="form-control" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                            <i class="fas fa-eye toggle-password" style="left: auto; right: 15px; cursor: pointer;"></i>
+                        </div>
+                        <div class="error-message" id="passwordError">La contraseña debe tener al menos 8 caracteres</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmar contraseña</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="confirmPassword" class="form-control" placeholder="Vuelve a escribir tu contraseña" required>
+                            <i class="fas fa-eye toggle-password" style="left: auto; right: 15px; cursor: pointer;"></i>
+                        </div>
+                        <div class="error-message" id="confirmPasswordError">Las contraseñas no coinciden</div>
+                    </div>
+                    
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">Acepto los <a href="#">Términos y Condiciones</a> y la <a href="#">Política de Privacidad</a> de Aurora</label>
+                    </div>
+                    <div class="error-message" id="termsError">Debes aceptar los términos y condiciones</div>
+                    
+                    <button type="submit" class="btn-auth btn-primary">Crear cuenta</button>
+                    
+                    <div class="divider">o regístrate con</div>
+                    
+                    <button type="button" class="btn-auth btn-google">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" width="18" height="18">
+                        Continuar con Google
+                    </button>
+                </form>
+                
+                <div class="form-footer">
+                    <div class="login-link">
+                        ¿Ya tienes una cuenta? <a href="login.html">Inicia sesión</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="auth-footer">
+                <p>© 2023 Aurora. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer">
+        <!-- El footer se cargará aquí con JavaScript -->
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Cargar header y footer
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar header
+            fetch('components/header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header').innerHTML = data;
+                });
+
+            // Cargar footer
+            fetch('components/footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer').innerHTML = data;
+                });
+                
+            // Mostrar/ocultar contraseña
+            document.querySelectorAll('.toggle-password').forEach(icon => {
+                icon.addEventListener('click', function() {
+                    const input = this.previousElementSibling;
+                    const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                    input.setAttribute('type', type);
+                    this.classList.toggle('fa-eye');
+                    this.classList.toggle('fa-eye-slash');
+                });
+            });
+            
+            // Validación del formulario
+            const form = document.getElementById('registerForm');
+            const nameInput = document.getElementById('fullName');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const termsCheckbox = document.getElementById('terms');
+            
+            // Expresiones regulares para validación
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            // Función para mostrar error
+            function showError(input, errorId, message) {
+                input.classList.add('error');
+                const errorElement = document.getElementById(errorId);
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+            
+            // Función para limpiar error
+            function clearError(input, errorId) {
+                input.classList.remove('error');
+                document.getElementById(errorId).style.display = 'none';
+            }
+            
+            // Validación en tiempo real
+            nameInput.addEventListener('input', function() {
+                if (this.value.trim() === '') {
+                    showError(this, 'nameError', 'Por favor ingresa tu nombre completo');
+                } else {
+                    clearError(this, 'nameError');
+                }
+            });
+            
+            emailInput.addEventListener('input', function() {
+                if (!emailRegex.test(this.value.trim())) {
+                    showError(this, 'emailError', 'Por favor ingresa un correo electrónico válido');
+                } else {
+                    clearError(this, 'emailError');
+                }
+            });
+            
+            passwordInput.addEventListener('input', function() {
+                if (this.value.length < 8) {
+                    showError(this, 'passwordError', 'La contraseña debe tener al menos 8 caracteres');
+                } else {
+                    clearError(this, 'passwordError');
+                    // Validar que las contraseñas coincidan
+                    if (confirmPasswordInput.value !== '' && this.value !== confirmPasswordInput.value) {
+                        showError(confirmPasswordInput, 'confirmPasswordError', 'Las contraseñas no coinciden');
+                    } else {
+                        clearError(confirmPasswordInput, 'confirmPasswordError');
+                    }
+                }
+            });
+            
+            confirmPasswordInput.addEventListener('input', function() {
+                if (this.value !== passwordInput.value) {
+                    showError(this, 'confirmPasswordError', 'Las contraseñas no coinciden');
+                } else {
+                    clearError(this, 'confirmPasswordError');
+                }
+            });
+            
+            termsCheckbox.addEventListener('change', function() {
+                if (!this.checked) {
+                    document.getElementById('termsError').style.display = 'block';
+                } else {
+                    document.getElementById('termsError').style.display = 'none';
+                }
+            });
+            
+            // Validación al enviar el formulario
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                let isValid = true;
+                
+                // Validar nombre
+                if (nameInput.value.trim() === '') {
+                    showError(nameInput, 'nameError', 'Por favor ingresa tu nombre completo');
+                    isValid = false;
+                }
+                
+                // Validar email
+                if (!emailRegex.test(emailInput.value.trim())) {
+                    showError(emailInput, 'emailError', 'Por favor ingresa un correo electrónico válido');
+                    isValid = false;
+                }
+                
+                // Validar contraseña
+                if (passwordInput.value.length < 8) {
+                    showError(passwordInput, 'passwordError', 'La contraseña debe tener al menos 8 caracteres');
+                    isValid = false;
+                }
+                
+                // Validar confirmación de contraseña
+                if (confirmPasswordInput.value !== passwordInput.value) {
+                    showError(confirmPasswordInput, 'confirmPasswordError', 'Las contraseñas no coinciden');
+                    isValid = false;
+                }
+                
+                // Validar términos y condiciones
+                if (!termsCheckbox.checked) {
+                    document.getElementById('termsError').style.display = 'block';
+                    isValid = false;
+                }
+                
+                // Si el formulario es válido, se puede enviar
+                if (isValid) {
+                    // Aquí iría el código para enviar los datos al servidor
+                    alert('¡Registro exitoso! Serás redirigido a la página de inicio de sesión.');
+                    // Redirigir a la página de inicio de sesión después de un breve retraso
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<%- include('../layouts/main-layout', {
+    title: 'Crear Producto - Panel de Administración',
+    activePage: 'admin',
+    styles: ['/css/admin.css'],
+    scripts: ['/js/admin-product-form.js']
+}) %>
+
+<main class="admin-page">
+    <div class="container">
+        <div class="admin-header">
+            <h1>Crear Nuevo Producto</h1>
+            <a href="/admin/products" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i> Volver a Productos
+            </a>
+        </div>
+
+        <div class="admin-content">
+            <form id="product-form" action="/admin/products" method="POST" enctype="multipart/form-data" class="product-form">
+                <div class="form-grid">
+                    <!-- Left Column -->
+                    <div class="form-column">
+                        <!-- Basic Information -->
+                        <div class="form-section">
+                            <h2>Información Básica</h2>
+                            
+                            <div class="form-group">
+                                <label for="name">Nombre del Producto *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sku">SKU (Código de Producto) *</label>
+                                <input type="text" id="sku" name="sku" required>
+                                <small class="form-hint">Código único de identificación del producto</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">Categoría *</label>
+                                <select id="category" name="category" required>
+                                    <option value="">Seleccionar categoría</option>
+                                    <option value="women">Mujer</option>
+                                    <option value="men">Hombre</option>
+                                    <option value="accessories">Accesorios</option>
+                                    <option value="new-arrivals">Nuevos Ingresos</option>
+                                    <option value="sale">Ofertas</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="brand">Marca</label>
+                                <input type="text" id="brand" name="brand" value="Aurora">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="material">Material</label>
+                                <input type="text" id="material" name="material" placeholder="Ej: 100% Algodón">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="origin">Origen</label>
+                                <input type="text" id="origin" name="origin" value="Argentina">
+                            </div>
+                        </div>
+
+                        <!-- Pricing -->
+                        <div class="form-section">
+                            <h2>Precio e Inventario</h2>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="price">Precio *</label>
+                                    <div class="input-group">
+                                        <span class="input-prefix">$</span>
+                                        <input type="number" id="price" name="price" min="0" step="0.01" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="comparePrice">Precio de Comparación</label>
+                                    <div class="input-group">
+                                        <span class="input-prefix">$</span>
+                                        <input type="number" id="comparePrice" name="comparePrice" min="0" step="0.01">
+                                    </div>
+                                    <small class="form-hint">Muestra el precio tachado como oferta</small>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="costPerItem">Costo por ítem</label>
+                                    <div class="input-group">
+                                        <span class="input-prefix">$</span>
+                                        <input type="number" id="costPerItem" name="costPerItem" min="0" step="0.01">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="taxRate">Impuesto (%)</label>
+                                    <input type="number" id="taxRate" name="taxRate" min="0" max="100" step="0.1" value="21">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="inventory">Inventario *</label>
+                                <input type="number" id="inventory" name="inventory" min="0" value="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="barcode">Código de Barras (ISBN, UPC, etc.)</label>
+                                <input type="text" id="barcode" name="barcode">
+                            </div>
+                        </div>
+
+                        <!-- Shipping -->
+                        <div class="form-section">
+                            <h2>Envío</h2>
+                            
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="requiresShipping" name="requiresShipping" checked>
+                                    <label for="requiresShipping">Este producto requiere envío</label>
+                                </div>
+                            </div>
+
+                            <div id="shipping-details">
+                                <div class="form-group">
+                                    <label for="weight">Peso (kg)</label>
+                                    <input type="number" id="weight" name="weight" min="0" step="0.1" value="0.5">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="countryOfOrigin">País de origen</label>
+                                    <input type="text" id="countryOfOrigin" name="countryOfOrigin" value="Argentina">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hsCode">Código HS (Sistema Armonizado)</label>
+                                    <input type="text" id="hsCode" name="hsCode">
+                                    <small class="form-hint">Código de clasificación aduanera</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="form-column">
+                        <!-- Media -->
+                        <div class="form-section">
+                            <h2>Imágenes del Producto</h2>
+                            
+                            <div class="image-uploader">
+                                <div class="upload-area" id="drop-area">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Arrastra y suelta imágenes aquí o haz clic para seleccionar</p>
+                                    <input type="file" id="fileElem" multiple accept="image/*" style="display:none">
+                                    <button type="button" class="btn btn-outline" id="browse-btn">Seleccionar archivos</button>
+                                </div>
+                                <div class="image-previews" id="preview-container">
+                                    <div class="image-preview empty-state">
+                                        <i class="far fa-images"></i>
+                                        <p>No hay imágenes seleccionadas</p>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="imageUrls" name="imageUrls">
+                            </div>
+                        </div>
+
+                        <!-- Organization -->
+                        <div class="form-section">
+                            <h2>Organización</h2>
+                            
+                            <div class="form-group">
+                                <label for="productType">Tipo de producto</label>
+                                <input type="text" id="productType" name="productType" placeholder="Ej: Ropa de mujer">
+                                <small class="form-hint">Agrupa productos similares</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="vendor">Proveedor</label>
+                                <input type="text" id="vendor" name="vendor">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="collections">Colecciones</label>
+                                <select id="collections" name="collections" multiple class="select2">
+                                    <option value="summer">Verano 2023</option>
+                                    <option value="winter">Invierno 2023</option>
+                                    <option value="new-arrivals">Nuevos Ingresos</option>
+                                    <option value="best-sellers">Los más vendidos</option>
+                                </select>
+                                <small class="form-hint">Mantén presionada la tecla Ctrl (o Cmd) para seleccionar múltiples opciones</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tags">Etiquetas</label>
+                                <input type="text" id="tags" name="tags" placeholder="Separadas por comas">
+                                <small class="form-hint">Usa etiquetas para facilitar las búsquedas</small>
+                            </div>
+                        </div>
+
+                        <!-- Variants -->
+                        <div class="form-section">
+                            <h2>Variantes</h2>
+                            
+                            <div class="form-group">
+                                <label>Opciones de variante</label>
+                                <div class="variant-options">
+                                    <div class="variant-option">
+                                        <input type="checkbox" id="hasSizes" name="hasSizes">
+                                        <label for="hasSizes">Tamaño</label>
+                                    </div>
+                                    <div class="variant-option">
+                                        <input type="checkbox" id="hasColors" name="hasColors">
+                                        <label for="hasColors">Color</label>
+                                    </div>
+                                    <div class="variant-option">
+                                        <input type="checkbox" id="hasMaterial" name="hasMaterial">
+                                        <label for="hasMaterial">Material</label>
+                                    </div>
+                                    <div class="variant-option">
+                                        <input type="checkbox" id="hasStyle" name="hasStyle">
+                                        <label for="hasStyle">Estilo</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="variant-container">
+                                <!-- Variants will be added here dynamically -->
+                            </div>
+
+                            <button type="button" id="add-variant-btn" class="btn btn-outline btn-sm">
+                                <i class="fas fa-plus"></i> Agregar variante
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-section full-width">
+                    <h2>Descripción del Producto</h2>
+                    <div class="form-group">
+                        <label for="shortDescription">Descripción corta</label>
+                        <textarea id="shortDescription" name="shortDescription" rows="2" maxlength="160" placeholder="Aparecerá en los resultados de búsqueda y redes sociales"></textarea>
+                        <div class="char-count"><span id="char-count">0</span>/160 caracteres</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Descripción completa *</label>
+                        <div id="editor" style="min-height: 200px;"></div>
+                        <textarea id="description" name="description" style="display:none;"></textarea>
+                    </div>
+                </div>
+
+                <!-- SEO -->
+                <div class="form-section full-width">
+                    <h2>Optimización para motores de búsqueda (SEO)</h2>
+                    
+                    <div class="form-group">
+                        <label for="pageTitle">Título de la página</label>
+                        <input type="text" id="pageTitle" name="pageTitle">
+                        <small class="form-hint">Aparecerá en los resultados de búsqueda. Idealmente 50-60 caracteres.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="metaDescription">Descripción meta</label>
+                        <textarea id="metaDescription" name="metaDescription" rows="2" maxlength="160"></textarea>
+                        <small class="form-hint">Resumen de la página para los resultados de búsqueda. Idealmente 150-160 caracteres.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="urlHandle">URL personalizada</label>
+                        <div class="input-group">
+                            <span class="input-prefix">aurora.com/products/</span>
+                            <input type="text" id="urlHandle" name="urlHandle">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div class="form-section">
+                    <h2>Estado del producto</h2>
+                    
+                    <div class="form-group">
+                        <label for="status">Estado</label>
+                        <select id="status" name="status">
+                            <option value="draft">Borrador</option>
+                            <option value="active" selected>Activo</option>
+                            <option value="archived">Archivado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="publishDate">Fecha de publicación</label>
+                        <input type="datetime-local" id="publishDate" name="publishDate">
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="save-draft-btn">
+                        <i class="far fa-save"></i> Guardar borrador
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i> Guardar y publicar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<!-- Image Cropper Modal -->
+<div class="modal" id="image-cropper-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Recortar imagen</h3>
+            <button type="button" class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="cropper-container">
+                <img id="cropper-image" src="" alt="">
+            </div>
+            <div class="cropper-actions">
+                <button type="button" class="btn btn-outline" id="cancel-crop">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="apply-crop">Aplicar</button>
+            </div>
+        </div>
+    </div>
+</div>

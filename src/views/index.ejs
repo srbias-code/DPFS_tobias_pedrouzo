@@ -1,0 +1,105 @@
+<%- include('layouts/main-layout', {
+    title: 'Inicio - Aurora',
+    activePage: 'home',
+    styles: ['/css/home.css'],
+    scripts: ['/js/home.js']
+}) %>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>Bienvenidos a Aurora</h1>
+        <p>Descubre nuestra nueva colección de moda elegante y sostenible</p>
+        <a href="/products?category=new" class="btn btn-primary">Ver Colección</a>
+    </div>
+</section>
+
+<!-- Featured Categories -->
+<section class="categories-section">
+    <div class="container">
+        <h2 class="section-title">Explorar Categorías</h2>
+        <div class="categories-grid">
+            <a href="/products?category=women" class="category-card">
+                <img src="/images/categories/women.jpg" alt="Mujer">
+                <h3>Mujer</h3>
+            </a>
+            <a href="/products?category=men" class="category-card">
+                <img src="/images/categories/men.jpg" alt="Hombre">
+                <h3>Hombre</h3>
+            </a>
+            <a href="/products?category=new" class="category-card">
+                <img src="/images/categories/new-arrivals.jpg" alt="Nuevos Ingresos">
+                <h3>Nuevos Ingresos</h3>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured-products">
+    <div class="container">
+        <h2 class="section-title">Productos Destacados</h2>
+        <div class="products-grid">
+            <% featuredProducts && featuredProducts.forEach(product => { %>
+                <%- include('partials/product-card', { product }) %>
+            <% }); %>
+        </div>
+        <div class="text-center mt-4">
+            <a href="/products" class="btn btn-outline">Ver Todos los Productos</a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-choose-us">
+    <div class="container">
+        <h2 class="section-title">¿Por Qué Elegirnos?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Envío Gratis</h3>
+                <p>En compras superiores a $30.000</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-undo"></i>
+                </div>
+                <h3>Devoluciones Fáciles</h3>
+                <p>Hasta 30 días para devolver</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3>Pago Seguro</h3>
+                <p>Protegemos tus datos</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>Soporte 24/7</h3>
+                <p>Estamos para ayudarte</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+    <div class="container">
+        <div class="newsletter-content">
+            <h2>Suscríbete a Nuestro Boletín</h2>
+            <p>Recibe ofertas exclusivas y actualizaciones sobre nuevos productos.</p>
+            <form class="newsletter-form" action="/newsletter/subscribe" method="POST">
+                <input type="email" name="email" placeholder="Tu correo electrónico" required>
+                <button type="submit" class="btn btn-primary">Suscribirse</button>
+            </form>
+        </div>
+    </div>
+</section>

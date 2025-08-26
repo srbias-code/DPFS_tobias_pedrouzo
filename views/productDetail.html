@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora - Detalle del Producto</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <div id="header">
+        <!-- El header se cargará aquí con JavaScript -->
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="product-detail">
+        <div class="container product-container">
+            <!-- Galería de imágenes -->
+            <div class="product-gallery">
+                <div class="thumbnail-container">
+                    <img src="https://via.placeholder.com/100x100" alt="Miniatura 1" class="thumbnail active">
+                    <img src="https://via.placeholder.com/100x100" alt="Miniatura 2" class="thumbnail">
+                    <img src="https://via.placeholder.com/100x100" alt="Miniatura 3" class="thumbnail">
+                    <img src="https://via.placeholder.com/100x100" alt="Miniatura 4" class="thumbnail">
+                </div>
+                <div class="main-image-container">
+                    <img src="https://via.placeholder.com/600x800" alt="Abrigo Clásico" class="main-image">
+                </div>
+            </div>
+
+            <!-- Información del producto -->
+            <div class="product-info">
+                <span class="product-category">Abrigos</span>
+                <h1>Abrigo Clásico de Invierno</h1>
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span class="review-count">(24 reseñas)</span>
+                    </div>
+                </div>
+                <div class="price">$24.990</div>
+                <p class="product-description">
+                    Este abrigo clásico de invierno está confeccionado con los mejores materiales para brindarte calidez y estilo durante la temporada fría. Confeccionado en lana de alta calidad, este abrigo es perfecto para mantenerte abrigado sin sacrificar elegancia.
+                </p>
+                
+                <div class="product-options">
+                    <div class="form-group">
+                        <label for="size">Talla:</label>
+                        <select id="size" class="form-control">
+                            <option value="">Selecciona una talla</option>
+                            <option value="xs">XS</option>
+                            <option value="s">S</option>
+                            <option value="m" selected>M</option>
+                            <option value="l">L</option>
+                            <option value="xl">XL</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="color">Color:</label>
+                        <div class="color-options">
+                            <input type="radio" id="color-black" name="color" value="black" checked>
+                            <label for="color-black" class="color-option black" title="Negro"></label>
+                            
+                            <input type="radio" id="color-navy" name="color" value="navy">
+                            <label for="color-navy" class="color-option navy" title="Azul Marino"></label>
+                            
+                            <input type="radio" id="color-gray" name="color" value="gray">
+                            <label for="color-gray" class="color-option gray" title="Gris"></label>
+                        </div>
+                    </div>
+                    
+                    <div class="quantity-selector">
+                        <label>Cantidad:</label>
+                        <button type="button" class="quantity-btn" id="decrease-qty">-</button>
+                        <input type="number" id="quantity" value="1" min="1" max="10" class="quantity-input">
+                        <button type="button" class="quantity-btn" id="increase-qty">+</button>
+                    </div>
+                </div>
+                
+                <div class="product-actions">
+                    <button class="btn btn-primary" id="add-to-cart">
+                        <i class="fas fa-shopping-cart"></i> Añadir al carrito
+                    </button>
+                    <button class="btn btn-outline" id="add-to-wishlist">
+                        <i class="far fa-heart"></i> Guardar en favoritos
+                    </button>
+                </div>
+                
+                <div class="product-details">
+                    <div class="detail-item">
+                        <h4><i class="fas fa-truck"></i> Envío</h4>
+                        <p>Envío estándar gratuito en pedidos superiores a $30.000. Entrega en 3-5 días hábiles.</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4><i class="fas fa-undo"></i> Devoluciones</h4>
+                        <p>Devolución gratuita dentro de los 30 días posteriores a la recepción.</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4><i class="fas fa-shield-alt"></i> Garantía</h4>
+                        <p>Garantía del fabricante de 1 año contra defectos de fabricación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sección de productos relacionados -->
+        <section class="related-products">
+            <div class="container">
+                <h2 class="section-title">Productos Relacionados</h2>
+                <div class="products-grid">
+                    <!-- Producto relacionado 1 -->
+                    <article class="product-card">
+                        <img src="https://via.placeholder.com/300x400" alt="Abrigo similar" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">Abrigo Largo Elegante</h3>
+                            <p class="product-category">Abrigos</p>
+                            <p class="product-price">$27.990</p>
+                            <a href="productDetail.html" class="btn btn-outline">Ver Detalles</a>
+                        </div>
+                    </article>
+                    
+                    <!-- Producto relacionado 2 -->
+                    <article class="product-card">
+                        <img src="https://via.placeholder.com/300x400" alt="Chaleco de lana" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">Chaleco de Lana</h3>
+                            <p class="product-category">Chalecos</p>
+                            <p class="product-price">$18.990</p>
+                            <a href="productDetail.html" class="btn btn-outline">Ver Detalles</a>
+                        </div>
+                    </article>
+                    
+                    <!-- Producto relacionado 3 -->
+                    <article class="product-card">
+                        <img src="https://via.placeholder.com/300x400" alt="Chaqueta de cuero" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">Chaqueta de Cuero</h3>
+                            <p class="product-category">Chaquetas</p>
+                            <p class="product-price">$32.990</p>
+                            <a href="productDetail.html" class="btn btn-outline">Ver Detalles</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer">
+        <!-- El footer se cargará aquí con JavaScript -->
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Cargar header y footer
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar header
+            fetch('components/header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header').innerHTML = data;
+                });
+
+            // Cargar footer
+            fetch('components/footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer').innerHTML = data;
+                });
+
+            // Interacción de la galería de imágenes
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            const mainImage = document.querySelector('.main-image');
+            
+            thumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', function() {
+                    // Remover clase active de todas las miniaturas
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    // Agregar clase active a la miniatura clickeada
+                    this.classList.add('active');
+                    // Cambiar la imagen principal (en un caso real, cambiaría la fuente de la imagen)
+                    // mainImage.src = this.src.replace('100x100', '600x800');
+                });
+            });
+
+            // Control de cantidad
+            const decreaseBtn = document.getElementById('decrease-qty');
+            const increaseBtn = document.getElementById('increase-qty');
+            const quantityInput = document.getElementById('quantity');
+            
+            decreaseBtn.addEventListener('click', function() {
+                let value = parseInt(quantityInput.value);
+                if (value > 1) {
+                    quantityInput.value = value - 1;
+                }
+            });
+            
+            increaseBtn.addEventListener('click', function() {
+                let value = parseInt(quantityInput.value);
+                if (value < 10) {
+                    quantityInput.value = value + 1;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<%- include('../layouts/main-layout', {
+    title: 'Mi Perfil - Aurora',
+    activePage: 'profile',
+    styles: ['/css/profile.css']
+}) %>
+
+<main class="profile-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-body text-center">
+                        <% if (user.image) { %>
+                            <img src="<%= '/images/users/' + user.image %>" 
+                                 alt="<%= user.firstName %> <%= user.lastName %>" 
+                                 class="rounded-circle img-fluid" 
+                                 style="width: 150px; height: 150px; object-fit: cover;">
+                        <% } else { %>
+                            <div class="profile-image-placeholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        <% } %>
+                        
+                        <h5 class="my-3"><%= user.firstName %> <%= user.lastName %></h5>
+                        <p class="text-muted mb-1"><%= user.email %></p>
+                        <p class="text-muted mb-4">
+                            <% if (user.role === 'admin') { %>
+                                <span class="badge bg-primary">Administrador</span>
+                            <% } else { %>
+                                <span class="badge bg-secondary">Cliente</span>
+                            <% } %>
+                        </p>
+                        
+                        <div class="d-flex justify-content-center mb-2">
+                            <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                                <i class="fas fa-edit me-1"></i> Editar Perfil
+                            </button>
+                            <a href="/users/logout" class="btn btn-outline-danger">
+                                <i class="fas fa-sign-out-alt me-1"></i> Cerrar Sesión
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Actividad Reciente</h5>
+                        <p class="text-muted mb-0">No hay actividad reciente.</p>
+                        <!-- Aquí podrías mostrar el historial de pedidos o actividad reciente -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Información del Perfil</h5>
+                        <hr>
+                        
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <p class="mb-0">Nombre Completo</p>
+                            </div>
+                            <div class="col-sm-9">
+                                <p class="text-muted mb-0"><%= user.firstName %> <%= user.lastName %></p>
+                            </div>
+                        </div>
+                        <hr>
+                        
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <p class="mb-0">Email</p>
+                            </div>
+                            <div class="col-sm-9">
+                                <p class="text-muted mb-0"><%= user.email %></p>
+                            </div>
+                        </div>
+                        <hr>
+                        
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <p class="mb-0">Teléfono</p>
+                            </div>
+                            <div class="col-sm-9">
+                                <p class="text-muted mb-0"><%= user.phone || 'No especificado' %></p>
+                            </div>
+                        </div>
+                        <hr>
+                        
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <p class="mb-0">Dirección</p>
+                            </div>
+                            <div class="col-sm-9">
+                                <p class="text-muted mb-0">
+                                    <% if (user.address) { %>
+                                        <%= user.address.street %>, <%= user.address.city %>, 
+                                        <%= user.address.state %>, <%= user.address.postalCode %>
+                                    <% } else { %>
+                                        No especificada
+                                    <% } %>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Mis Pedidos</h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th># Pedido</th>
+                                        <th>Fecha</th>
+                                        <th>Total</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="5" class="text-center">
+                                            <p class="text-muted my-3">No hay pedidos recientes.</p>
+                                            <a href="/products" class="btn btn-primary">Ver Productos</a>
+                                        </td>
+                                    </tr>
+                                    <!-- Aquí podrías iterar sobre los pedidos del usuario -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Edición de Perfil -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editProfileModalLabel">Editar Perfil</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="/users/profile" method="POST" enctype="multipart/form-data" id="profile-form">
+                    <div class="modal-body">
+                        <% if (req.flash('error').length > 0) { %>
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <%= req.flash('error')[0] %>
+                            </div>
+                        <% } %>
+                        
+                        <% if (req.flash('success').length > 0) { %>
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle"></i>
+                                <%= req.flash('success')[0] %>
+                            </div>
+                        <% } %>
+                        
+                        <div class="text-center mb-4">
+                            <div class="profile-image-upload mb-3">
+                                <% if (user.image) { %>
+                                    <img id="profileImagePreview" 
+                                         src="<%= '/images/users/' + user.image %>" 
+                                         alt="<%= user.firstName %> <%= user.lastName %>"
+                                         class="rounded-circle img-thumbnail"
+                                         style="width: 150px; height: 150px; object-fit: cover;">
+                                <% } else { %>
+                                    <img id="profileImagePreview" 
+                                         src="/images/default-avatar.png" 
+                                         alt="Foto de perfil"
+                                         class="rounded-circle img-thumbnail"
+                                         style="width: 150px; height: 150px; object-fit: cover;">
+                                <% } %>
+                                <div class="mt-2">
+                                    <input type="file" 
+                                           class="form-control d-none" 
+                                           id="profileImage" 
+                                           name="image"
+                                           accept="image/*">
+                                    <label for="profileImage" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-camera me-1"></i> Cambiar foto
+                                    </label>
+                                    <% if (user.image) { %>
+                                        <button type="button" 
+                                                class="btn btn-sm btn-outline-danger" 
+                                                id="removeProfileImage">
+                                            <i class="fas fa-trash me-1"></i> Eliminar
+                                        </button>
+                                        <input type="hidden" name="removeImage" id="removeImage" value="false">
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">Nombre</label>
+                                <input type="text" 
+                                       class="form-control <%= (errors && errors.firstName) ? 'is-invalid' : '' %>" 
+                                       id="firstName" 
+                                       name="firstName" 
+                                       value="<%= user.firstName %>"
+                                       required>
+                                <% if (errors && errors.firstName) { %>
+                                    <div class="invalid-feedback">
+                                        <%= errors.firstName.msg %>
+                                    </div>
+                                <% } %>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Apellido</label>
+                                <input type="text" 
+                                       class="form-control <%= (errors && errors.lastName) ? 'is-invalid' : '' %>" 
+                                       id="lastName" 
+                                       name="lastName" 
+                                       value="<%= user.lastName %>"
+                                       required>
+                                <% if (errors && errors.lastName) { %>
+                                    <div class="invalid-feedback">
+                                        <%= errors.lastName.msg %>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo electrónico</label>
+                            <input type="email" 
+                                   class="form-control <%= (errors && errors.email) ? 'is-invalid' : '' %>" 
+                                   id="email" 
+                                   name="email" 
+                                   value="<%= user.email %>"
+                                   required>
+                            <% if (errors && errors.email) { %>
+                                <div class="invalid-feedback">
+                                    <%= errors.email.msg %>
+                                </div>
+                            <% } %>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Teléfono</label>
+                            <input type="tel" 
+                                   class="form-control <%= (errors && errors.phone) ? 'is-invalid' : '' %>" 
+                                   id="phone" 
+                                   name="phone" 
+                                   value="<%= user.phone || '' %>">
+                            <% if (errors && errors.phone) { %>
+                                <div class="invalid-feedback">
+                                    <%= errors.phone.msg %>
+                                </div>
+                            <% } %>
+                        </div>
+                        
+                        <hr class="my-4">
+                        <h6 class="mb-3">Cambiar Contraseña</h6>
+                        <div class="alert alert-info">
+                            <small>Deja estos campos en blanco si no deseas cambiar tu contraseña.</small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="currentPassword" class="form-label">Contraseña Actual</label>
+                            <div class="input-group">
+                                <input type="password" 
+                                       class="form-control <%= (errors && errors.currentPassword) ? 'is-invalid' : '' %>" 
+                                       id="currentPassword" 
+                                       name="currentPassword">
+                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="currentPassword">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                                <% if (errors && errors.currentPassword) { %>
+                                    <div class="invalid-feedback">
+                                        <%= errors.currentPassword.msg %>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">Nueva Contraseña</label>
+                            <div class="input-group">
+                                <input type="password" 
+                                       class="form-control <%= (errors && errors.newPassword) ? 'is-invalid' : '' %>" 
+                                       id="newPassword" 
+                                       name="newPassword">
+                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="newPassword">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                                <% if (errors && errors.newPassword) { %>
+                                    <div class="invalid-feedback">
+                                        <%= errors.newPassword.msg %>
+                                    </div>
+                                <% } %>
+                            </div>
+                            <small class="form-text text-muted">Mínimo 6 caracteres</small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirmar Nueva Contraseña</label>
+                            <div class="input-group">
+                                <input type="password" 
+                                       class="form-control <%= (errors && errors.confirmPassword) ? 'is-invalid' : '' %>" 
+                                       id="confirmPassword" 
+                                       name="confirmPassword">
+                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="confirmPassword">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                                <% if (errors && errors.confirmPassword) { %>
+                                    <div class="invalid-feedback">
+                                        <%= errors.confirmPassword.msg %>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        <h6 class="mb-3">Dirección</h6>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="address.street" class="form-label">Calle y Número</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="address.street" 
+                                       name="address[street]" 
+                                       value="<%= user.address && user.address.street ? user.address.street : '' %>">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="address.city" class="form-label">Ciudad</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="address.city" 
+                                       name="address[city]" 
+                                       value="<%= user.address && user.address.city ? user.address.city : '' %>">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="address.state" class="form-label">Provincia/Estado</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="address.state" 
+                                       name="address[state]" 
+                                       value="<%= user.address && user.address.state ? user.address.state : '' %>">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="address.postalCode" class="form-label">Código Postal</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="address.postalCode" 
+                                       name="address[postalCode]" 
+                                       value="<%= user.address && user.address.postalCode ? user.address.postalCode : '' %>">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="button-text">Guardar Cambios</span>
+                            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Toggle password visibility
+    const togglePasswordBtns = document.querySelectorAll('.toggle-password');
+    
+    togglePasswordBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            const passwordInput = document.getElementById(targetId);
+            if (passwordInput) {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.querySelector('i').classList.toggle('fa-eye');
+                this.querySelector('i').classList.toggle('fa-eye-slash');
+            }
+        });
+    });
+    
+    // Profile image preview
+    const profileImageInput = document.getElementById('profileImage');
+    const profileImagePreview = document.getElementById('profileImagePreview');
+    const removeProfileImageBtn = document.getElementById('removeProfileImage');
+    const removeImageInput = document.getElementById('removeImage');
+    
+    if (profileImageInput && profileImagePreview) {
+        profileImageInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profileImagePreview.src = e.target.result;
+                    if (removeImageInput) {
+                        removeImageInput.value = 'false';
+                    }
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+    
+    if (removeProfileImageBtn && profileImagePreview && removeImageInput) {
+        removeProfileImageBtn.addEventListener('click', function() {
+            profileImagePreview.src = '/images/default-avatar.png';
+            if (profileImageInput) {
+                profileImageInput.value = '';
+            }
+            removeImageInput.value = 'true';
+        });
+    }
+    
+    // Form submission with loading state
+    const profileForm = document.getElementById('profile-form');
+    if (profileForm) {
+        profileForm.addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const buttonText = submitBtn ? submitBtn.querySelector('.button-text') : null;
+            const spinner = submitBtn ? submitBtn.querySelector('.spinner-border') : null;
+            
+            if (submitBtn && buttonText && spinner) {
+                submitBtn.disabled = true;
+                buttonText.textContent = 'Guardando...';
+                spinner.classList.remove('d-none');
+            }
+        });
+    }
+    
+    // Password confirmation validation
+    const newPassword = document.getElementById('newPassword');
+    const confirmPassword = document.getElementById('confirmPassword');
+    
+    if (newPassword && confirmPassword) {
+        function validatePassword() {
+            if (newPassword.value && newPassword.value !== confirmPassword.value) {
+                confirmPassword.setCustomValidity('Las contraseñas no coinciden');
+            } else {
+                confirmPassword.setCustomValidity('');
+            }
+        }
+
+        newPassword.addEventListener('change', validatePassword);
+        confirmPassword.addEventListener('keyup', validatePassword);
+    }
+});
+</script>

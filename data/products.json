@@ -1,0 +1,181 @@
+[
+  {
+    "id": 1,
+    "name": "Vestido Floral Primaveral",
+    "description": "Vestido de verano con estampado floral en tonos pasteles. Tela suave y fresca, ideal para días cálidos.",
+    "price": 12990,
+    "discountPrice": 9990,
+    "category": "mujer",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": [
+      {"name": "Rosa", "code": "#f8bbd0"},
+      {"name": "Celeste", "code": "#b3e5fc"},
+      {"name": "Lavanda", "code": "#d1c4e9"}
+    ],
+    "images": [
+      "/images/products/dress-floral-1.jpg",
+      "/images/products/dress-floral-2.jpg"
+    ],
+    "inStock": true,
+    "stock": 42,
+    "rating": 4.5,
+    "reviews": 28,
+    "features": ["100% Algodón", "Lavable a máquina", "Hecho en Argentina"],
+    "createdAt": "2023-01-15T10:30:00Z"
+  },
+  {
+    "id": 2,
+    "name": "Camisa Oxford Clásica",
+    "description": "Camisa de vestir en algodón oxford. Corte clásico y atemporal para cualquier ocasión.",
+    "price": 14990,
+    "category": "hombre",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      {"name": "Blanco", "code": "#ffffff"},
+      {"name": "Azul Claro", "code": "#bbdefb"},
+      {"name": "Gris", "code": "#e0e0e0"}
+    ],
+    "images": [
+      "/images/products/shirt-oxford-1.jpg",
+      "/images/products/shirt-oxford-2.jpg"
+    ],
+    "inStock": true,
+    "stock": 35,
+    "rating": 4.7,
+    "reviews": 42,
+    "features": ["100% Algodón Oxford", "Planchado permanente", "Botones de nácar"],
+    "createdAt": "2023-02-10T14:20:00Z"
+  },
+  {
+    "id": 3,
+    "name": "Sweater de Lana Merino",
+    "description": "Sweater de lana merino suave y cálido. Perfecto para los días más fríos del año.",
+    "price": 17990,
+    "category": "unisex",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": [
+      {"name": "Beige", "code": "#d7ccc8"},
+      {"name": "Gris Antracita", "code": "616161"},
+      {"name": "Verde Bosque", "code": "2e7d32"}
+    ],
+    "images": [
+      "/images/products/sweater-wool-1.jpg"
+    ],
+    "inStock": true,
+    "stock": 18,
+    "rating": 4.9,
+    "reviews": 36,
+    "features": ["100% Lana Merino", "Hecho a mano", "Aislamiento térmico natural"],
+    "createdAt": "2022-11-05T09:15:00Z"
+  },
+  {
+    "id": 4,
+    "name": "Pantalón Chino Slim Fit",
+    "description": "Pantalón chino de corte ajustado en algodón elastano para mayor comodidad.",
+    "price": 15990,
+    "category": "hombre",
+    "sizes": ["28", "30", "32", "34", "36", "38"],
+    "colors": [
+      {"name": "Beige", "code": "#d7ccc8"},
+      {"name": "Azul Marino", "code": "0d47a1"},
+      {"name": "Verde Oliva", "code": "33691e"}
+    ],
+    "images": [
+      "/images/products/chino-pants-1.jpg",
+      "/images/products/chino-pants-2.jpg"
+    ],
+    "inStock": true,
+    "stock": 27,
+    "rating": 4.6,
+    "reviews": 31,
+    "features": ["98% Algodón, 2% Elastano", "Bolsillos laterales", "Cierre con botón y cremallera"],
+    "createdAt": "2023-01-28T11:45:00Z"
+  },
+  {
+    "id": 5,
+    "name": "Falda Midi Plisada",
+    "description": "Falda plisada hasta la pantorrilla con cintura elástica. Estilo versátil para combinar con cualquier look.",
+    "price": 11990,
+    "discountPrice": 8990,
+    "category": "mujer",
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": [
+      {"name": "Negro", "code": "#212121"},
+      {"name": "Burdeos", "code": "4a148c"},
+      {"name": "Verde Esmeralda", "code": "00695c"}
+    ],
+    "images": [
+      "/images/products/pleated-skirt-1.jpg"
+    ],
+    "inStock": true,
+    "stock": 22,
+    "rating": 4.8,
+    "reviews": 19,
+    "features": ["Poliéster reciclado", "Lavable a máquina", "Pliegues permanentes"],
+    "createdAt": "2023-03-12T16:30:00Z"
+  },
+  {
+    "id": 6,
+    "name": "Chaleco de Piel Sintética",
+    "description": "Chaleco acolchado con cuello alto y cierre frontal con cremallera. Ideal para capas de abrigo.",
+    "price": 22990,
+    "category": "unisex",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      {"name": "Negro", "code": "#212121"},
+      {"name": "Marrón", "code": "4e342e"}
+    ],
+    "images": [
+      "/images/products/vest-faux-fur-1.jpg",
+      "/images/products/vest-faux-fur-2.jpg"
+    ],
+    "inStock": true,
+    "stock": 14,
+    "rating": 4.4,
+    "reviews": 23,
+    "features": ["Piel sintética de alta calidad", "Forro interior suave", "Bolsillos laterales"],
+    "createdAt": "2022-10-18T13:20:00Z"
+  },
+  {
+    "id": 7,
+    "name": "Blusa de Seda Estampada",
+    "description": "Blusa fluida de seda con estampado artístico. Ideal para combinar con prendas básicas.",
+    "price": 18990,
+    "category": "mujer",
+    "sizes": ["XS", "S", "M"],
+    "colors": [
+      {"name": "Multicolor", "code": "#e8f5e9"}
+    ],
+    "images": [
+      "/images/products/silk-blouse-1.jpg"
+    ],
+    "inStock": true,
+    "stock": 9,
+    "rating": 4.9,
+    "reviews": 17,
+    "features": ["100% Seda natural", "Lavado a mano recomendado", "Hecho a mano"],
+    "createdAt": "2023-02-28T10:10:00Z"
+  },
+  {
+    "id": 8,
+    "name": "Jeans Slim Fit Rotos",
+    "description": "Jeans ajustados con detalles de rotura en rodillas y bolsillos. Corte moderno y juvenil.",
+    "price": 16990,
+    "category": "hombre",
+    "sizes": ["28", "30", "32", "34", "36"],
+    "colors": [
+      {"name": "Azul Claro", "code": "#bbdefb"},
+      {"name": "Azul Oscuro", "code": "0d47a1"},
+      {"name": "Negro", "code": "#212121"}
+    ],
+    "images": [
+      "/images/products/ripped-jeans-1.jpg"
+    ],
+    "inStock": true,
+    "stock": 31,
+    "rating": 4.3,
+    "reviews": 29,
+    "features": ["Algodón elastano", "Corte slim fit", "5 bolsillos"],
+    "createdAt": "2023-01-05T15:40:00Z"
+  }
+]

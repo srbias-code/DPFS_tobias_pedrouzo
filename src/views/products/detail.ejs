@@ -1,0 +1,227 @@
+<%- include('../layouts/main-layout', {
+    title: `${product.name} - Aurora`,
+    activePage: 'product-detail',
+    styles: ['/css/product-detail.css'],
+    scripts: ['/js/product-detail.js']
+}) %>
+
+<main class="product-detail-page">
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="/">Inicio</a>
+            <span class="separator">/</span>
+            <a href="/products">Productos</a>
+            <span class="separator">/</span>
+            <a href="/products?category=<%= product.categorySlug %>"><%= product.category %></a>
+            <span class="separator">/</span>
+            <span class="current"><%= product.name %></span>
+        </nav>
+
+        <div class="product-detail">
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img src="<%= product.images[0] || '/images/placeholder.jpg' %>" alt="<%= product.name %>" id="main-product-image">
+                </div>
+                <div class="thumbnail-container">
+                    <% product.images.forEach((image, index) => { %>
+                        <div class="thumbnail <%= index === 0 ? 'active' : '' %>" data-image="<%= image %>">
+                            <img src="<%= image %>" alt="<%= product.name %> - Vista <%= index + 1 %>">
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+
+            <div class="product-info">
+                <h1 class="product-title"><%= product.name %></h1>
+                <div class="product-meta">
+                    <div class="product-rating">
+                        <div class="stars">
+                            <% for(let i = 1; i <= 5; i++) { %>
+                                <i class="<%= i <= product.rating ? 'fas' : 'far' %> fa-star"></i>
+                            <% } %>
+                        </div>
+                        <a href="#reviews" class="review-count">(<%= product.reviewCount %> reseñas)</a>
+                    </div>
+                    <div class="product-sku">SKU: <%= product.sku || 'N/A' %></div>
+                </div>
+
+                <div class="product-price">
+                    <% if (product.originalPrice) { %>
+                        <span class="sale-price">$<%= product.price.toFixed(2) %></span>
+                        <span class="original-price">$<%= product.originalPrice.toFixed(2) %></span>
+                        <span class="discount-badge">Ahorra <%= Math.round((1 - product.price / product.originalPrice) * 100) %>%</span>
+                    <% } else { %>
+                        <span class="current-price">$<%= product.price.toFixed(2) %></span>
+                    <% } %>
+                </div>
+
+                <div class="product-description">
+                    <h3>Descripción</h3>
+                    <p><%= product.description %></p>
+                </div>
+
+                <% if (product.colors && product.colors.length > 0) { %>
+                    <div class="product-variation color-variation">
+                        <h4>Color: <span id="selected-color"><%= product.colors[0].name %></span></h4>
+                        <div class="color-options">
+                            <% product.colors.forEach((color, index) => { %>
+                                <div class="color-option <%= index === 0 ? 'active' : '' %>" 
+                                     data-color="<%= color.name %>" 
+                                     data-color-code="<%= color.code %>"
+                                     title="<%= color.name %>">
+                                    <span style="background-color: <%= color.code %>"></span>
+                                </div>
+                            <% }); %>
+                        </div>
+                    </div>
+                <% } %>
+
+                <% if (product.sizes && product.sizes.length > 0) { %>
+                    <div class="product-variation size-variation">
+                        <h4>Talla:</h4>
+                        <div class="size-options">
+                            <% product.sizes.forEach((size, index) => { %>
+                                <div class="size-option <%= !size.inStock ? 'out-of-stock' : '' %>" 
+                                     data-size="<%= size.value %>"
+                                     data-instock="<%= size.inStock %>">
+                                    <%= size.value %>
+                                    <% if (!size.inStock) { %>
+                                        <span class="stock-status">Agotado</span>
+                                    <% } %>
+                                </div>
+                            <% }); %>
+                        </div>
+                        <a href="/size-guide" class="size-guide-link">Guía de tallas</a>
+                    </div>
+                <% } %>
+
+                <div class="product-actions">
+                    <div class="quantity-selector">
+                        <button type="button" class="quantity-btn minus">-</button>
+                        <input type="number" id="quantity" name="quantity" min="1" max="10" value="1">
+                        <button type="button" class="quantity-btn plus">+</button>
+                    </div>
+                    <button class="btn btn-primary add-to-cart-btn" data-product-id="<%= product.id %>">
+                        <i class="fas fa-shopping-cart"></i> Añadir al carrito
+                    </button>
+                    <button class="btn btn-outline wishlist-btn" data-product-id="<%= product.id %>">
+                        <i class="far fa-heart"></i> Añadir a favoritos
+                    </button>
+                </div>
+
+                <div class="product-share">
+                    <span>Compartir:</span>
+                    <a href="#" class="social-share" data-platform="facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-share" data-platform="twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-share" data-platform="pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" class="social-share" data-platform="whatsapp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+
+                <div class="product-details-accordion">
+                    <div class="accordion-item">
+                        <h4 class="accordion-header">
+                            <button class="accordion-button" type="button">
+                                Detalles del producto
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </h4>
+                        <div class="accordion-content">
+                            <ul>
+                                <li><strong>Categoría:</strong> <%= product.category %></li>
+                                <li><strong>Material:</strong> <%= product.material || 'No especificado' %></li>
+                                <li><strong>Cuidados:</strong> <%= product.careInstructions || 'Lavar a mano en agua fría' %></li>
+                                <li><strong>Origen:</strong> <%= product.origin || 'Argentina' %></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h4 class="accordion-header">
+                            <button class="accordion-button" type="button">
+                                Envío y devoluciones
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </h4>
+                        <div class="accordion-content">
+                            <p>Envío gratuito en compras superiores a $30.000. Devolución gratuita dentro de los 30 días.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <section class="related-products">
+            <h2 class="section-title">Productos Relacionados</h2>
+            <div class="products-grid">
+                <% relatedProducts && relatedProducts.forEach(relatedProduct => { %>
+                    <%- include('../partials/product-card', { product: relatedProduct }) %>
+                <% }); %>
+            </div>
+        </section>
+
+        <!-- Product Tabs -->
+        <div class="product-tabs">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="description">Descripción</button>
+                <button class="tab-btn" data-tab="specs">Especificaciones</button>
+                <button class="tab-btn" data-tab="reviews">Reseñas</button>
+            </div>
+            <div class="tabs-content">
+                <div class="tab-pane active" id="description-tab">
+                    <h3>Detalles del producto</h3>
+                    <div class="product-description-content">
+                        <%= product.fullDescription || product.description %>
+                    </div>
+                </div>
+                <div class="tab-pane" id="specs-tab">
+                    <h3>Especificaciones técnicas</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <th>Marca</th>
+                            <td>Aurora</td>
+                        </tr>
+                        <tr>
+                            <th>Material</th>
+                            <td><%= product.material || 'Algodón 100%' %></td>
+                        </tr>
+                        <tr>
+                            <th>Color</th>
+                            <td><%= product.colors ? product.colors.map(c => c.name).join(', ') : 'Varios' %></td>
+                        </tr>
+                        <tr>
+                            <th>Origen</th>
+                            <td><%= product.origin || 'Argentina' %></td>
+                        </tr>
+                        <tr>
+                            <th>Cuidados</th>
+                            <td>Lavar a mano en agua fría. No usar secadora. Planchar a baja temperatura.</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="tab-pane" id="reviews-tab">
+                    <div class="reviews-header">
+                        <div class="overall-rating">
+                            <div class="average-rating">
+                                <span class="rating-value"><%= product.averageRating || '4.5' %></span>
+                                <div class="stars">
+                                    <% for(let i = 1; i <= 5; i++) { %>
+                                        <i class="<%= i <= Math.round(product.averageRating || 4.5) ? 'fas' : 'far' %> fa-star"></i>
+                                    <% } %>
+                                </div>
+                                <span class="total-reviews"><%= product.reviewCount || 0 %> reseñas</span>
+                            </div>
+                            <button class="btn btn-primary write-review-btn">Escribir una reseña</button>
+                        </div>
+                    </div>
+                    <div class="reviews-list">
+                        <!-- Reviews would be loaded here dynamically -->
+                        <div class="no-reviews">
+                            <i class="far fa-comment-alt"></i>
+                            <p>No hay reseñas todavía. ¡Sé el primero en opinar!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

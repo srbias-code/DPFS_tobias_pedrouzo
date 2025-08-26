@@ -1,0 +1,460 @@
+<%- include('../../partials/admin/header', { title: title, user: user }) %>
+
+<div class="container py-5">
+  <div class="row">
+    <div class="col-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/admin">Inicio</a></li>
+          <li class="breadcrumb-item"><a href="/admin/products">Productos</a></li>
+          <li class="breadcrumb-item active" aria-current="page"><%= isEdit ? 'Editar' : 'Crear' %> Producto</li>
+        </ol>
+      </nav>
+      
+      <h1 class="mb-4"><%= isEdit ? 'Editar Producto' : 'Crear Nuevo Producto' %></h1>
+      
+      <% if (success && success.length) { %>
+        <div class="alert alert-success">
+          <%= success %>
+        </div>
+      <% } %>
+      
+      <% if (error && error.length) { %>
+        <div class="alert alert-danger">
+          <%= error %>
+        </div>
+      <% } %>
+      
+      <form 
+        action="<%= isEdit ? `/admin/products/edit/${product.id}?_method=PUT` : '/admin/products/create' %>" 
+        method="POST" 
+        enctype="multipart/form-data"
+        id="productForm"
+        class="needs-validation" 
+        novalidate
+      >
+        <div class="row">
+          <!-- Left Column - Product Images -->
+          <div class="col-md-5 mb-4">
+            <div class="card mb-4">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">Imágenes del Producto</h5>
+              </div>
+              <div class="card-body">
+                <!-- Image Upload Area -->
+                <div class="mb-3">
+                  <label for="productImages" class="form-label">Subir Imágenes</label>
+                  <input 
+                    type="file" 
+                    class="form-control" 
+                    id="productImages" 
+                    name="images" 
+                    multiple 
+                    accept="image/*"
+                  >
+                  <div class="form-text">
+                    Sube hasta 5 imágenes. Formatos permitidos: JPG, PNG, WebP. Tamaño máximo: 5MB por imagen.
+                  </div>
+                </div>
+                
+                <!-- Image Preview -->
+                <div class="mb-3">
+                  <label class="form-label d-block">Vista Previa</label>
+                  <div class="image-preview-container row g-2" id="imagePreviewContainer">
+                    <% if (isEdit && product.images && product.images.length > 0) { %>
+                      <% product.images.forEach((img, index) => { %>
+                        <div class="col-4 col-md-3 position-relative">
+                          <img 
+                            src="/<%= img %>" 
+                            class="img-thumbnail mb-2" 
+                            alt="Imagen del producto"
+                            style="height: 100px; width: 100%; object-fit: cover;"
+                          >
+                          <button 
+                            type="button" 
+                            class="btn btn-sm btn-danger position-absolute top-0 end-0 m-1 rounded-circle"
+                            style="width: 24px; height: 24px; padding: 0; display: flex; align-items: center; justify-content: center;"
+                            data-bs-toggle="modal" 
+                            data-bs-target="#deleteImageModal"
+                            data-index="<%= index %>"
+                          >
+                            &times;
+                          </button>
+                          <input type="hidden" name="existingImages[]" value="<%= img %>">
+                        </div>
+                      <% }) %>
+                    <% } else { %>
+                      <div class="col-12 text-center py-4 text-muted border rounded">
+                        <i class="bi bi-images fs-1 d-block mb-2"></i>
+                        <span>Vista previa de las imágenes del producto</span>
+                      </div>
+                    <% } %>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Product Status -->
+            <div class="card mb-4">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">Estado del Producto</h5>
+              </div>
+              <div class="card-body">
+                <div class="form-check form-switch mb-3">
+                  <input 
+                    class="form-check-input" 
+                    type="checkbox" 
+                    id="isActive" 
+                    name="isActive"
+                    <%= (isEdit && product.isActive !== false) || !isEdit ? 'checked' : '' %>
+                  >
+                  <label class="form-check-label" for="isActive">
+                    Producto activo (visible en la tienda)
+                  </label>
+                </div>
+                
+                <div class="form-check form-switch mb-3">
+                  <input 
+                    class="form-check-input" 
+                    type="checkbox" 
+                    id="isFeatured" 
+                    name="isFeatured"
+                    <%= (isEdit && product.isFeatured) ? 'checked' : '' %>
+                  >
+                  <label class="form-check-label" for="isFeatured">
+                    Destacar producto
+                  </label>
+                </div>
+                
+                <div class="form-check form-switch">
+                  <input 
+                    class="form-check-input" 
+                    type="checkbox" 
+                    id="inStock" 
+                    name="inStock"
+                    <%= (isEdit && product.inStock !== false) || !isEdit ? 'checked' : '' %>
+                  >
+                  <label class="form-check-label" for="inStock">
+                    En stock
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right Column - Product Details -->
+          <div class="col-md-7">
+            <div class="card mb-4">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">Información Básica</h5>
+              </div>
+              <div class="card-body">
+                <!-- Product Name -->
+                <div class="mb-3">
+                  <label for="name" class="form-label">Nombre del Producto <span class="text-danger">*</span></label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="name" 
+                    name="name" 
+                    value="<%= isEdit ? product.name : '' %>" 
+                    required
+                  >
+                  <div class="invalid-feedback">
+                    Por favor ingresa el nombre del producto.
+                  </div>
+                </div>
+                
+                <!-- Product Description -->
+                <div class="mb-3">
+                  <label for="description" class="form-label">Descripción <span class="text-danger">*</span></label>
+                  <textarea 
+                    class="form-control" 
+                    id="description" 
+                    name="description" 
+                    rows="4" 
+                    required
+                  ><%= isEdit ? product.description : '' %></textarea>
+                  <div class="invalid-feedback">
+                    Por favor ingresa una descripción para el producto.
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <!-- Price -->
+                  <div class="col-md-6 mb-3">
+                    <label for="price" class="form-label">Precio (€) <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text">€</span>
+                      <input 
+                        type="number" 
+                        class="form-control" 
+                        id="price" 
+                        name="price" 
+                        step="0.01" 
+                        min="0.01"
+                        value="<%= isEdit ? product.price.toFixed(2) : '' %>" 
+                        required
+                      >
+                      <div class="invalid-feedback">
+                        Por favor ingresa un precio válido.
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Discount Price -->
+                  <div class="col-md-6 mb-3">
+                    <label for="discountPrice" class="form-label">Precio de Oferta (€)</label>
+                    <div class="input-group">
+                      <span class="input-group-text">€</span>
+                      <input 
+                        type="number" 
+                        class="form-control" 
+                        id="discountPrice" 
+                        name="discountPrice" 
+                        step="0.01" 
+                        min="0"
+                        value="<%= isEdit && product.discountPrice ? product.discountPrice.toFixed(2) : '' %>"
+                      >
+                    </div>
+                    <small class="text-muted">Deja en blanco si no hay descuento.</small>
+                  </div>
+                </div>
+                
+                <!-- Category -->
+                <div class="mb-3">
+                  <label for="category" class="form-label">Categoría <span class="text-danger">*</span></label>
+                  <select class="form-select" id="category" name="category" required>
+                    <option value="" disabled <%= !isEdit ? 'selected' : '' %>>Selecciona una categoría</option>
+                    <option value="mujer" <%= isEdit && product.category === 'mujer' ? 'selected' : '' %>>Mujer</option>
+                    <option value="hombre" <%= isEdit && product.category === 'hombre' ? 'selected' : '' %>>Hombre</option>
+                    <option value="unisex" <%= isEdit && product.category === 'unisex' ? 'selected' : '' %>>Unisex</option>
+                    <option value="accesorios" <%= isEdit && product.category === 'accesorios' ? 'selected' : '' %>>Accesorios</option>
+                    <option value="ofertas" <%= isEdit && product.category === 'ofertas' ? 'selected' : '' %>>Ofertas</option>
+                  </select>
+                  <div class="invalid-feedback">
+                    Por favor selecciona una categoría.
+                  </div>
+                </div>
+                
+                <!-- Stock -->
+                <div class="mb-3">
+                  <label for="stock" class="form-label">Stock Disponible <span class="text-danger">*</span></label>
+                  <input 
+                    type="number" 
+                    class="form-control" 
+                    id="stock" 
+                    name="stock" 
+                    min="0" 
+                    value="<%= isEdit ? product.stock : '0' %>" 
+                    required
+                  >
+                  <div class="invalid-feedback">
+                    Por favor ingresa la cantidad disponible en stock.
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Colors & Sizes -->
+            <div class="card mb-4">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">Variantes</h5>
+              </div>
+              <div class="card-body">
+                <!-- Colors -->
+                <div class="mb-4">
+                  <label class="form-label d-block">Colores Disponibles <span class="text-danger">*</span></label>
+                  <div id="colorContainer">
+                    <% if (isEdit && product.colors && product.colors.length > 0) { %>
+                      <% product.colors.forEach((color, index) => { %>
+                        <div class="color-option mb-2 d-flex align-items-center">
+                          <input 
+                            type="color" 
+                            class="form-control form-control-color me-2" 
+                            value="<%= color.code || '#000000' %>" 
+                            title="Elige un color"
+                            data-color-index="<%= index %>"
+                            style="width: 40px; height: 40px;"
+                          >
+                          <input 
+                            type="text" 
+                            class="form-control me-2" 
+                            placeholder="Nombre del color" 
+                            value="<%= color.name || '' %>"
+                            data-color-index="<%= index %>"
+                            required
+                          >
+                          <button type="button" class="btn btn-outline-danger remove-color">
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </div>
+                      <% }) %>
+                    <% } else { %>
+                      <div class="color-option mb-2 d-flex align-items-center">
+                        <input 
+                          type="color" 
+                          class="form-control form-control-color me-2" 
+                          value="#000000" 
+                          title="Elige un color"
+                          data-color-index="0"
+                          style="width: 40px; height: 40px;"
+                        >
+                        <input 
+                          type="text" 
+                          class="form-control me-2" 
+                          placeholder="Nombre del color" 
+                          data-color-index="0"
+                          required
+                        >
+                        <button type="button" class="btn btn-outline-danger remove-color" disabled>
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </div>
+                    <% } %>
+                  </div>
+                  <input type="hidden" id="colors" name="colors" value="<%= isEdit && product.colors ? JSON.stringify(product.colors) : '[{\"name\":\"Negro\",\"code\":\"#000000\"}]' %>">
+                  <button type="button" id="addColor" class="btn btn-sm btn-outline-primary mt-2">
+                    <i class="bi bi-plus-circle"></i> Añadir Color
+                  </button>
+                </div>
+                
+                <!-- Sizes -->
+                <div>
+                  <label class="form-label d-block mb-2">Tallas Disponibles</label>
+                  <div class="d-flex flex-wrap gap-2" id="sizeContainer">
+                    <% 
+                      const allSizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Única'];
+                      const selectedSizes = isEdit && product.sizes ? product.sizes : [];
+                      
+                      allSizes.forEach(size => {
+                        const isChecked = selectedSizes.includes(size);
+                    %>
+                      <div class="form-check form-check-inline">
+                        <input 
+                          class="form-check-input size-checkbox" 
+                          type="checkbox" 
+                          id="size<%= size %>" 
+                          value="<%= size %>"
+                          <%= isChecked ? 'checked' : '' %>
+                        >
+                        <label class="form-check-label" for="size<%= size %>">
+                          <%= size %>
+                        </label>
+                      </div>
+                    <% }) %>
+                    <input type="hidden" id="sizes" name="sizes" value="<%= isEdit ? JSON.stringify(selectedSizes) : '[]' %>">
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Features -->
+            <div class="card mb-4">
+              <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Características</h5>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="addFeature">
+                  <i class="bi bi-plus"></i> Añadir
+                </button>
+              </div>
+              <div class="card-body">
+                <div id="featuresContainer">
+                  <% if (isEdit && product.features && product.features.length > 0) { %>
+                    <% product.features.forEach((feature, index) => { %>
+                      <div class="input-group mb-2 feature-input">
+                        <input 
+                          type="text" 
+                          class="form-control" 
+                          name="features[]" 
+                          value="<%= feature %>"
+                          placeholder="Ej: 100% Algodón"
+                        >
+                        <button class="btn btn-outline-danger remove-feature" type="button">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </div>
+                    <% }) %>
+                  <% } else { %>
+                    <div class="input-group mb-2 feature-input">
+                      <input 
+                        type="text" 
+                        class="form-control" 
+                        name="features[]" 
+                        placeholder="Ej: 100% Algodón"
+                      >
+                      <button class="btn btn-outline-danger remove-feature" type="button" disabled>
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Form Actions -->
+            <div class="d-flex justify-content-between">
+              <a href="/admin/products" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Volver
+              </a>
+              <div>
+                <button type="button" class="btn btn-outline-danger me-2" data-bs-toggle="modal" data-bs-target="#cancelModal">
+                  Cancelar
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  <i class="bi bi-save me-1"></i> <%= isEdit ? 'Actualizar Producto' : 'Crear Producto' %>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Image Confirmation Modal -->
+<div class="modal fade" id="deleteImageModal" tabindex="-1" aria-labelledby="deleteImageModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteImageModalLabel">Eliminar Imagen</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        ¿Estás seguro de que deseas eliminar esta imagen? Esta acción no se puede deshacer.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteImage">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cancel Confirmation Modal -->
+<div class="modal fade" id="cancelModal" tabindex="-1" aria-labelledby="cancelModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="cancelModalLabel">¿Descartar cambios?</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Tienes cambios sin guardar. ¿Estás seguro de que deseas salir? Todos los cambios se perderán.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Seguir editando</button>
+        <a href="/admin/products" class="btn btn-danger">Descartar cambios</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../../partials/footer') %>
+
+<!-- Include CSS -->
+<link rel="stylesheet" href="/css/admin/product-form.css">
+
+<!-- Include JavaScript -->
+<script src="/js/admin/product-form.js"></script>
+<script src="/js/validations/product.js"></script>

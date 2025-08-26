@@ -1,0 +1,302 @@
+<%- include('../../partials/admin/header', { title: 'Gestión de Productos', user: user }) %>
+
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Gestión de Productos</h1>
+    <a href="/admin/products/create" class="btn btn-primary">
+      <i class="bi bi-plus-lg me-1"></i> Nuevo Producto
+    </a>
+  </div>
+
+  <% if (success && success.length) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <%= success %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+  
+  <% if (error && error.length) { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <%= error %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <!-- Filters -->
+  <div class="card mb-4">
+    <div class="card-header bg-light">
+      <h5 class="mb-0">Filtros</h5>
+    </div>
+    <div class="card-body">
+      <form id="filterForm" method="GET" class="row g-3">
+        <div class="col-md-4">
+          <label for="search" class="form-label">Buscar</label>
+          <div class="input-group">
+            <input 
+              type="text" 
+              class="form-control" 
+              id="search" 
+              name="search" 
+              placeholder="Buscar productos..."
+              value="<%= search || '' %>"
+            >
+            <button class="btn btn-outline-secondary" type="submit">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="col-md-3">
+          <label for="category" class="form-label">Categoría</label>
+          <select class="form-select" id="category" name="category">
+            <option value="">Todas las categorías</option>
+            <option value="mujer" <%= category === 'mujer' ? 'selected' : '' %>>Mujer</option>
+            <option value="hombre" <%= category === 'hombre' ? 'selected' : '' %>>Hombre</option>
+            <option value="unisex" <%= category === 'unisex' ? 'selected' : '' %>>Unisex</option>
+            <option value="accesorios" <%= category === 'accesorios' ? 'selected' : '' %>>Accesorios</option>
+            <option value="ofertas" <%= category === 'ofertas' ? 'selected' : '' %>>Ofertas</option>
+          </select>
+        </div>
+        
+        <div class="col-md-3">
+          <label for="status" class="form-label">Estado</label>
+          <select class="form-select" id="status" name="status">
+            <option value="">Todos los estados</option>
+            <option value="active" <%= status === 'active' ? 'selected' : '' %>>Activos</option>
+            <option value="inactive" <%= status === 'inactive' ? 'selected' : '' %>>Inactivos</option>
+            <option value="outofstock" <%= status === 'outofstock' ? 'selected' : '' %>>Agotados</option>
+          </select>
+        </div>
+        
+        <div class="col-md-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary me-2">
+            <i class="bi bi-funnel me-1"></i> Filtrar
+          </button>
+          <a href="/admin/products" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Products Table -->
+  <div class="card">
+    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Lista de Productos</h5>
+      <div class="text-muted small">
+        Mostrando <strong><%= products.length %></strong> de <strong><%= totalCount %></strong> productos
+      </div>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th width="60">Imagen</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th class="text-end">Precio</th>
+            <th class="text-center">Stock</th>
+            <th class="text-center">Estado</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (products && products.length > 0) { %>
+            <% products.forEach(product => { %>
+              <tr>
+                <td>
+                  <div class="position-relative" style="width: 50px; height: 50px; overflow: hidden; border-radius: 4px;">
+                    <% if (product.images && product.images.length > 0) { %>
+                      <img 
+                        src="/<%= product.images[0] %>" 
+                        alt="<%= product.name %>" 
+                        class="img-fluid"
+                        style="width: 100%; height: 100%; object-fit: cover;"
+                        onerror="this.src='/images/placeholder-product.png'"
+                      >
+                    <% } else { %>
+                      <div class="bg-light d-flex align-items-center justify-content-center" style="width: 100%; height: 100%;">
+                        <i class="bi bi-image text-muted"></i>
+                      </div>
+                    <% } %>
+                    
+                    <% if (product.isFeatured) { %>
+                      <span class="position-absolute top-0 start-0 bg-warning px-1 text-white" style="font-size: 0.6rem; border-bottom-right-radius: 4px;">
+                        <i class="bi bi-star-fill"></i>
+                      </span>
+                    <% } %>
+                  </div>
+                </td>
+                <td>
+                  <div class="fw-bold"><%= product.name %></div>
+                  <div class="text-muted small">ID: <%= product.id %></div>
+                </td>
+                <td>
+                  <span class="badge bg-light text-dark text-uppercase">
+                    <%= {
+                      'mujer': 'Mujer',
+                      'hombre': 'Hombre',
+                      'unisex': 'Unisex',
+                      'accesorios': 'Accesorios',
+                      'ofertas': 'Ofertas'
+                    }[product.category] || product.category %>
+                  </span>
+                </td>
+                <td class="text-end">
+                  <% if (product.discountPrice && product.discountPrice < product.price) { %>
+                    <div class="text-decoration-line-through text-muted small">
+                      <%= product.price.toFixed(2) %> €
+                    </div>
+                    <div class="fw-bold text-danger">
+                      <%= product.discountPrice.toFixed(2) %> €
+                      <span class="badge bg-danger ms-1">
+                        -<%= Math.round((1 - product.discountPrice / product.price) * 100) %>%
+                      </span>
+                    </div>
+                  <% } else { %>
+                    <div class="fw-bold">
+                      <%= product.price.toFixed(2) %> €
+                    </div>
+                  <% } %>
+                </td>
+                <td class="text-center">
+                  <% if (product.stock <= 0) { %>
+                    <span class="badge bg-danger">Agotado</span>
+                  <% } else if (product.stock <= 10) { %>
+                    <span class="badge bg-warning text-dark"><%= product.stock %> unidades</span>
+                  <% } else { %>
+                    <span class="badge bg-success"><%= product.stock %> unidades</span>
+                  <% } %>
+                </td>
+                <td class="text-center">
+                  <div class="form-check form-switch d-inline-block">
+                    <input 
+                      class="form-check-input toggle-status" 
+                      type="checkbox" 
+                      role="switch" 
+                      data-product-id="<%= product.id %>"
+                      <%= product.isActive ? 'checked' : '' %>
+                    >
+                  </div>
+                </td>
+                <td class="text-end">
+                  <div class="btn-group btn-group-sm" role="group">
+                    <a 
+                      href="/products/<%= product.id %>" 
+                      class="btn btn-outline-primary" 
+                      target="_blank"
+                      data-bs-toggle="tooltip" 
+                      title="Ver en tienda"
+                    >
+                      <i class="bi bi-eye"></i>
+                    </a>
+                    <a 
+                      href="/admin/products/edit/<%= product.id %>" 
+                      class="btn btn-outline-secondary"
+                      data-bs-toggle="tooltip" 
+                      title="Editar"
+                    >
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                    <button 
+                      type="button" 
+                      class="btn btn-outline-danger delete-product"
+                      data-product-id="<%= product.id %>"
+                      data-product-name="<%= product.name %>"
+                      data-bs-toggle="tooltip" 
+                      title="Eliminar"
+                    >
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="7" class="text-center py-4">
+                <div class="text-muted">
+                  <i class="bi bi-inbox display-6 d-block mb-2"></i>
+                  No se encontraron productos que coincidan con los filtros seleccionados.
+                </div>
+                <a href="/admin/products" class="btn btn-primary mt-3">
+                  <i class="bi bi-arrow-counterclockwise me-1"></i> Restablecer filtros
+                </a>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Pagination -->
+    <% if (totalPages > 1) { %>
+      <div class="card-footer d-flex justify-content-between align-items-center">
+        <div class="text-muted small">
+          Mostrando página <strong><%= page %></strong> de <strong><%= totalPages %></strong>
+        </div>
+        
+        <nav aria-label="Page navigation">
+          <ul class="pagination pagination-sm mb-0">
+            <% const urlParams = new URLSearchParams();
+               if (search) urlParams.append('search', search);
+               if (category) urlParams.append('category', category);
+               if (status) urlParams.append('status', status);
+               const queryString = urlParams.toString() ? `?${urlParams.toString()}` : '';
+            %>
+            
+            <li class="page-item <%= page <= 1 ? 'disabled' : '' %>">
+              <a class="page-link" href="/admin/products<%= queryString ? `${queryString}&page=${page - 1}` : `?page=${page - 1}` %>" aria-label="Anterior">
+                <span aria-hidden="true">&laquo;</span>
+              </a>
+            </li>
+            
+            <% for (let i = 1; i <= totalPages; i++) { %>
+              <li class="page-item <%= i === page ? 'active' : '' %>">
+                <a class="page-link" href="/admin/products<%= queryString ? `${queryString}&page=${i}` : `?page=${i}` %>">
+                  <%= i %>
+                </a>
+              </li>
+            <% } %>
+            
+            <li class="page-item <%= page >= totalPages ? 'disabled' : '' %>">
+              <a class="page-link" href="/admin/products<%= queryString ? `${queryString}&page=${page + 1}` : `?page=${page + 1}` %>" aria-label="Siguiente">
+                <span aria-hidden="true">&raquo;</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    <% } %>  
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteProductModal" tabindex="-1" aria-labelledby="deleteProductModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteProductModalLabel">Confirmar eliminación</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>¿Estás seguro de que deseas eliminar el producto <strong id="productNameToDelete"></strong>?</p>
+        <p class="text-danger">Esta acción no se puede deshacer y se eliminarán todas las imágenes asociadas.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <form id="deleteProductForm" method="POST" action="">
+          <input type="hidden" name="_method" value="DELETE">
+          <button type="submit" class="btn btn-danger">Sí, eliminar producto</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../../partials/admin/footer') %>
+
+<!-- Include JavaScript -->
+<script src="/js/admin/product-list.js"></script>

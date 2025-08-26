@@ -1,0 +1,317 @@
+<%- include('../layouts/main-layout', {
+    title: 'Editar Producto - Panel de Administración',
+    activePage: 'admin',
+    styles: ['/css/admin.css'],
+    scripts: ['/js/admin-product-form.js']
+}) %>
+
+<main class="admin-page">
+    <div class="container">
+        <div class="admin-header">
+            <h1>Editar Producto</h1>
+            <div class="header-actions">
+                <a href="/admin/products" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Volver a Productos
+                </a>
+                <button type="button" class="btn btn-danger" id="delete-product-btn">
+                    <i class="far fa-trash-alt"></i> Eliminar Producto
+                </button>
+            </div>
+        </div>
+
+        <div class="admin-content">
+            <form id="product-form" action="/admin/products/<%= product._id %>" method="POST" class="product-form">
+                <input type="hidden" name="_method" value="PUT">
+                
+                <div class="form-grid">
+                    <!-- Left Column -->
+                    <div class="form-column">
+                        <!-- Basic Information -->
+                        <div class="form-section">
+                            <h2>Información Básica</h2>
+                            
+                            <div class="form-group">
+                                <label for="name">Nombre del Producto *</label>
+                                <input type="text" id="name" name="name" value="<%= product.name %>" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sku">SKU (Código de Producto) *</label>
+                                <input type="text" id="sku" name="sku" value="<%= product.sku %>" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">Categoría *</label>
+                                <select id="category" name="category" required>
+                                    <option value="" disabled>Seleccionar categoría</option>
+                                    <option value="women" <%= product.category === 'women' ? 'selected' : '' %>>Mujer</option>
+                                    <option value="men" <%= product.category === 'men' ? 'selected' : '' %>>Hombre</option>
+                                    <option value="accessories" <%= product.category === 'accessories' ? 'selected' : '' %>>Accesorios</option>
+                                    <option value="new-arrivals" <%= product.category === 'new-arrivals' ? 'selected' : '' %>>Nuevos Ingresos</option>
+                                    <option value="sale" <%= product.category === 'sale' ? 'selected' : '' %>>Ofertas</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="brand">Marca</label>
+                                <input type="text" id="brand" name="brand" value="<%= product.brand || 'Aurora' %>">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="material">Material</label>
+                                <input type="text" id="material" name="material" value="<%= product.material || '' %>" placeholder="Ej: 100% Algodón">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="origin">Origen</label>
+                                <input type="text" id="origin" name="origin" value="<%= product.origin || 'Argentina' %>">
+                            </div>
+                        </div>
+
+                        <!-- Pricing -->
+                        <div class="form-section">
+                            <h2>Precio e Inventario</h2>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="price">Precio *</label>
+                                    <div class="input-group">
+                                        <span class="input-prefix">$</span>
+                                        <input type="number" id="price" name="price" min="0" step="0.01" value="<%= product.price %>" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="comparePrice">Precio de Comparación</label>
+                                    <div class="input-group">
+                                        <span class="input-prefix">$</span>
+                                        <input type="number" id="comparePrice" name="comparePrice" min="0" step="0.01" value="<%= product.comparePrice || '' %>">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="costPerItem">Costo por ítem</label>
+                                    <div class="input-group">
+                                        <span class="input-prefix">$</span>
+                                        <input type="number" id="costPerItem" name="costPerItem" min="0" step="0.01" value="<%= product.costPerItem || '' %>">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="taxRate">Impuesto (%)</label>
+                                    <input type="number" id="taxRate" name="taxRate" min="0" max="100" step="0.1" value="<%= product.taxRate || 21 %>">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="inventory">Inventario *</label>
+                                <input type="number" id="inventory" name="inventory" min="0" value="<%= product.inventory || 0 %>" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="form-column">
+                        <!-- Media -->
+                        <div class="form-section">
+                            <h2>Imágenes del Producto</h2>
+                            
+                            <div class="image-uploader">
+                                <div class="upload-area" id="drop-area">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Arrastra y suelta imágenes aquí o haz clic para seleccionar</p>
+                                    <input type="file" id="fileElem" multiple accept="image/*" style="display:none">
+                                    <button type="button" class="btn btn-outline" id="browse-btn">Seleccionar archivos</button>
+                                </div>
+                                <div class="image-previews" id="preview-container">
+                                    <% if (product.images && product.images.length > 0) { %>
+                                        <% product.images.forEach((image, index) => { %>
+                                            <div class="image-preview" data-image="<%= image %>">
+                                                <img src="<%= image %>" alt="Imagen <%= index + 1 %>">
+                                                <button type="button" class="remove-image" title="Eliminar imagen">
+                                                    <i class="fas fa-times"></i>
+                                                </button>
+                                                <div class="image-actions">
+                                                    <button type="button" class="btn-icon set-main-image <%= index === 0 ? 'active' : '' %>" 
+                                                            title="<%= index === 0 ? 'Imagen principal' : 'Establecer como principal' %>">
+                                                        <i class="fas fa-star"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        <% }); %>
+                                    <% } else { %>
+                                        <div class="image-preview empty-state">
+                                            <i class="far fa-images"></i>
+                                            <p>No hay imágenes seleccionadas</p>
+                                        </div>
+                                    <% } %>
+                                </div>
+                                <input type="hidden" id="imageUrls" name="imageUrls" value="<%= product.images ? product.images.join(',') : '' %>">
+                            </div>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="form-section">
+                            <h2>Estado del producto</h2>
+                            
+                            <div class="form-group">
+                                <label for="status">Estado</label>
+                                <select id="status" name="status">
+                                    <option value="draft" <%= product.status === 'draft' ? 'selected' : '' %>>Borrador</option>
+                                    <option value="active" <%= product.status === 'active' ? 'selected' : '' %>>Activo</option>
+                                    <option value="archived" <%= product.status === 'archived' ? 'selected' : '' %>>Archivado</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="publishDate">Fecha de publicación</label>
+                                <% const publishDate = product.publishDate ? new Date(product.publishDate).toISOString().slice(0, 16) : ''; %>
+                                <input type="datetime-local" id="publishDate" name="publishDate" value="<%= publishDate %>">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-section full-width">
+                    <h2>Descripción del Producto</h2>
+                    <div class="form-group">
+                        <label for="shortDescription">Descripción corta</label>
+                        <textarea id="shortDescription" name="shortDescription" rows="2" maxlength="160" placeholder="Aparecerá en los resultados de búsqueda y redes sociales"><%= product.shortDescription || '' %></textarea>
+                        <div class="char-count"><span id="char-count"><%= product.shortDescription ? product.shortDescription.length : 0 %></span>/160 caracteres</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Descripción completa *</label>
+                        <div id="editor"><%= product.description || '' %></div>
+                        <textarea id="description" name="description" style="display:none;"><%= product.description || '' %></textarea>
+                    </div>
+                </div>
+
+                <!-- SEO -->
+                <div class="form-section full-width">
+                    <h2>Optimización para motores de búsqueda (SEO)</h2>
+                    
+                    <div class="form-group">
+                        <label for="pageTitle">Título de la página</label>
+                        <input type="text" id="pageTitle" name="pageTitle" value="<%= product.seo && product.seo.title ? product.seo.title : '' %>">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="metaDescription">Descripción meta</label>
+                        <textarea id="metaDescription" name="metaDescription" rows="2" maxlength="160"><%= product.seo && product.seo.description ? product.seo.description : '' %></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="urlHandle">URL personalizada</label>
+                        <div class="input-group">
+                            <span class="input-prefix">aurora.com/products/</span>
+                            <input type="text" id="urlHandle" name="urlHandle" value="<%= product.urlHandle || '' %>">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="preview-btn">
+                        <i class="far fa-eye"></i> Vista previa
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal" id="delete-confirm-modal">
+    <div class="modal-content small">
+        <div class="modal-header">
+            <h3>Confirmar eliminación</h3>
+            <button type="button" class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>¿Estás seguro de que deseas eliminar este producto? Esta acción no se puede deshacer.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="cancel-delete">Cancelar</button>
+                <form action="/admin/products/<%= product._id %>" method="POST" style="display: inline;">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="far fa-trash-alt"></i> Eliminar permanentemente
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image Cropper Modal -->
+<div class="modal" id="image-cropper-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Recortar imagen</h3>
+            <button type="button" class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="cropper-container">
+                <img id="cropper-image" src="" alt="">
+            </div>
+            <div class="cropper-actions">
+                <button type="button" class="btn btn-outline" id="cancel-crop">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="apply-crop">Aplicar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Initialize the form with product data
+document.addEventListener('DOMContentLoaded', function() {
+    // Set up delete confirmation
+    const deleteBtn = document.getElementById('delete-product-btn');
+    const deleteModal = document.getElementById('delete-confirm-modal');
+    const cancelDeleteBtn = document.getElementById('cancel-delete');
+    
+    if (deleteBtn) {
+        deleteBtn.addEventListener('click', function() {
+            deleteModal.style.display = 'flex';
+        });
+    }
+    
+    if (cancelDeleteBtn) {
+        cancelDeleteBtn.addEventListener('click', function() {
+            deleteModal.style.display = 'none';
+        });
+    }
+    
+    // Close modal when clicking outside
+    window.addEventListener('click', function(event) {
+        if (event.target === deleteModal) {
+            deleteModal.style.display = 'none';
+        }
+    });
+    
+    // Preview button
+    const previewBtn = document.getElementById('preview-btn');
+    if (previewBtn) {
+        previewBtn.addEventListener('click', function() {
+            // In a real app, this would open a preview in a new tab
+            alert('Vista previa del producto. En producción, esto abriría una vista previa en una nueva pestaña.');
+        });
+    }
+    
+    // Character counter for short description
+    const shortDescription = document.getElementById('shortDescription');
+    const charCount = document.getElementById('char-count');
+    
+    if (shortDescription && charCount) {
+        shortDescription.addEventListener('input', function() {
+            charCount.textContent = this.value.length;
+        });
+    }
+});
+</script>

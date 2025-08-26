@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "firstName": "Admin",
+    "lastName": "Aurora",
+    "email": "admin@aurora.com",
+    "password": "$2b$10$8X5z3q9J1k2l3m4n5v6b7c8d9e0f1g2h3i4j5k6l7m8n9o0p1q2r3s4t5u6v7w8x9y0z",
+    "category": "admin",
+    "image": "default-admin.png",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  }
+]

@@ -1,0 +1,157 @@
+<%- include('../layouts/main-layout', {
+    title: 'Iniciar Sesión - Aurora',
+    activePage: 'login',
+    styles: ['/css/auth.css']
+}) %>
+
+<main class="auth-page">
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>Bienvenido de nuevo</h1>
+            <p>Inicia sesión para acceder a tu cuenta</p>
+        </div>
+
+        <% if (req.flash('error').length > 0) { %>
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>
+                <%= req.flash('error')[0] %>
+            </div>
+        <% } %>
+
+        <% if (req.flash('success').length > 0) { %>
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <%= req.flash('success')[0] %>
+            </div>
+        <% } %>
+
+        <div class="social-login">
+            <a href="/auth/google" class="btn btn-outline social-btn">
+                <img src="/images/google-icon.svg" alt="Google" class="social-icon">
+                Continuar con Google
+            </a>
+            <a href="/auth/facebook" class="btn btn-outline social-btn">
+                <i class="fab fa-facebook-f"></i>
+                Continuar con Facebook
+            </a>
+        </div>
+
+        <div class="divider">
+            <span>o</span>
+        </div>
+
+        <form action="/users/login" method="POST" class="auth-form needs-validation" id="login-form" novalidate>
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-envelope"></i>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-control <%= (errors && errors.email) ? 'is-invalid' : '' %>"
+                        value="<%= oldData ? oldData.email : '' %>"
+                        required
+                        autocomplete="email"
+                    >
+                    <% if (errors && errors.email) { %>
+                        <div class="invalid-feedback">
+                            <%= errors.email.msg %>
+                        </div>
+                    <% end %>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="form-row">
+                    <label for="password">Contraseña</label>
+                    <a href="/users/forgot-password" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                </div>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        class="form-control <%= (errors && errors.password) ? 'is-invalid' : '' %>"
+                        required
+                        autocomplete="current-password"
+                    >
+                    <button type="button" class="toggle-password" aria-label="Mostrar contraseña">
+                        <i class="far fa-eye"></i>
+                    </button>
+                    <% if (errors && errors.password) { %>
+                        <div class="invalid-feedback">
+                            <%= errors.password.msg %>
+                        </div>
+                    <% end %>
+                </div>
+            </div>
+
+            <div class="form-group remember-me">
+                <input type="checkbox" id="rememberMe" name="rememberMe">
+                <label for="rememberMe">Recordar mi cuenta</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                <span class="button-text">Iniciar sesión</span>
+                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>¿No tienes una cuenta? <a href="/users/register">Regístrate</a></p>
+        </div>
+    </div>
+
+    <div class="auth-image">
+        <img src="/images/auth-bg.jpg" alt="Moda Aurora">
+        <div class="auth-overlay">
+            <h2>Nueva Colección</h2>
+            <p>Descubre nuestras últimas tendencias</p>
+        </div>
+    </div>
+</main>
+
+<script src="/js/validations/login.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Toggle password visibility
+    const togglePassword = document.querySelector('.toggle-password');
+    const passwordInput = document.getElementById('password');
+    
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+    }
+    
+    // Form validation
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+        loginForm.addEventListener('submit', function(e) {
+            if (!this.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+            } else {
+                // Show loading state
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const buttonText = submitBtn.querySelector('.button-text');
+                const spinner = submitBtn.querySelector('.spinner-border');
+                
+                if (submitBtn && buttonText && spinner) {
+                    submitBtn.disabled = true;
+                    buttonText.textContent = 'Iniciando sesión...';
+                    spinner.classList.remove('d-none');
+                }
+            }
+            
+            this.classList.add('was-validated');
+        });
+    }
+});
+</script>

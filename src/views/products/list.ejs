@@ -1,0 +1,179 @@
+<%- include('../layouts/main-layout', {
+  title: 'Nuestros Productos - Aurora',
+  styles: ['/css/product-list.css'],
+  scripts: ['/js/product-list.js']
+}) %>
+
+<main class="product-list-page">
+  <div class="container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="page-title">Nuestra Colección</h1>
+      <p class="page-subtitle">Descubre nuestras prendas cuidadosamente seleccionadas</p>
+      
+      <!-- Category Filter -->
+      <div class="category-filter">
+        <a href="/products" class="category-btn <%= !activeCategory || activeCategory === 'all' ? 'active' : '' %>" data-category="all">
+          Todos
+        </a>
+        <a href="/products?category=mujer" class="category-btn <%= activeCategory === 'mujer' ? 'active' : '' %>" data-category="mujer">
+          Mujer
+        </a>
+        <a href="/products?category=hombre" class="category-btn <%= activeCategory === 'hombre' ? 'active' : '' %>" data-category="hombre">
+          Hombre
+        </a>
+        <a href="/products?category=unisex" class="category-btn <%= activeCategory === 'unisex' ? 'active' : '' %>" data-category="unisex">
+          Unisex
+        </a>
+        <a href="/products?category=ofertas" class="sale-tag category-btn <%= activeCategory === 'ofertas' ? 'active' : '' %>" data-category="ofertas">
+          Ofertas
+        </a>
+      </div>
+      
+      <!-- Sort Options -->
+      <div class="sort-options">
+        <label for="sort-by">Ordenar por:</label>
+        <select id="sort-by" class="form-select">
+          <option value="featured">Destacados</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="newest">Más recientes</option>
+          <option value="rating">Mejor valorados</option>
+        </select>
+      </div>
+    </div>
+    
+    <!-- Products Grid -->
+    <% if (products && products.length > 0) { %>
+      <div class="products-grid">
+        <% products.forEach(product => { %>
+          <div class="product-card" data-product-id="<%= product.id %>">
+            <div class="product-image">
+              <a href="/products/<%= product.id %>">
+                <img src="<%= product.images && product.images[0] ? product.images[0] : '/images/placeholder-product.jpg' %>" alt="<%= product.name %>">
+                <% if (product.discountPrice) { %>
+                  <span class="sale-badge">Oferta</span>
+                <% } %>
+                <% if (new Date(product.createdAt) > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)) { %>
+                  <span class="new-badge">Nuevo</span>
+                <% } %>
+              </a>
+              <div class="product-actions">
+                <button class="btn-icon wishlist-btn" data-product-id="<%= product.id %>" aria-label="Añadir a favoritos">
+                  <i class="<%= user && user.wishlist && user.wishlist.includes(product.id) ? 'fas' : 'far' %> fa-heart"></i>
+                </button>
+                <button class="btn-icon quick-view" data-product-id="<%= product.id %>" aria-label="Vista rápida">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">
+                <a href="/products/<%= product.id %>"><%= product.name %></a>
+              </h3>
+              <div class="product-category"><%= product.category.charAt(0).toUpperCase() + product.category.slice(1) %></div>
+              <div class="product-price">
+                <% if (product.discountPrice) { %>
+                  <span class="original-price">$<%= product.price.toLocaleString('es-AR') %></span>
+                  <span class="sale-price">$<%= product.discountPrice.toLocaleString('es-AR') %></span>
+                <% } else { %>
+                  $<%= product.price.toLocaleString('es-AR') %>
+                <% } %>
+              </div>
+              <div class="product-colors">
+                <% if (product.colors && product.colors.length > 0) { %>
+                  <% product.colors.slice(0, 3).forEach(color => { %>
+                    <span class="color-swatch" style="background-color: <%= color.code %>" title="<%= color.name %>"></span>
+                  <% }) %>
+                  <% if (product.colors.length > 3) { %>
+                    <span class="color-more">+<%= product.colors.length - 3 %></span>
+                  <% } %>
+                <% } %>
+              </div>
+              <button class="btn btn-outline add-to-cart" data-product-id="<%= product.id %>">
+                <i class="fas fa-shopping-cart"></i> Añadir al carrito
+              </button>
+              
+              <% if (user && user.role === 'admin') { %>
+                <div class="admin-actions">
+                  <a href="/products/edit/<%= product.id %>" class="btn-icon" title="Editar producto">
+                    <i class="fas fa-edit"></i>
+                  </a>
+                  <button class="btn-icon delete-product" data-product-id="<%= product.id %>" title="Eliminar producto">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+      
+      <!-- Pagination -->
+      <div class="pagination">
+        <button class="btn btn-outline" disabled>
+          <i class="fas fa-chevron-left"></i> Anterior
+        </button>
+        <div class="page-numbers">
+          <a href="#" class="active">1</a>
+          <a href="#">2</a>
+          <a href="#">3</a>
+          <span>...</span>
+          <a href="#">10</a>
+        </div>
+        <button class="btn btn-outline">
+          Siguiente <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+      
+    <% } else { %>
+      <div class="no-products">
+        <i class="fas fa-box-open"></i>
+        <h3>No se encontraron productos</h3>
+        <p>No hay productos disponibles en esta categoría en este momento.</p>
+        <a href="/products" class="btn btn-primary">Ver todos los productos</a>
+      </div>
+    <% } %>
+    
+    <!-- Admin Actions -->
+    <% if (user && user.role === 'admin') { %>
+      <div class="admin-actions-bottom">
+        <a href="/products/create" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Agregar Producto
+        </a>
+        <a href="/admin/products" class="btn btn-outline">
+          <i class="fas fa-cog"></i> Panel de Administración
+        </a>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<!-- Quick View Modal -->
+<div class="modal" id="quickViewModal">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="quick-view-content">
+      <!-- Content will be loaded dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal" id="deleteConfirmModal">
+  <div class="modal-content small">
+    <div class="modal-header">
+      <h3>Confirmar eliminación</h3>
+      <button class="close-modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>¿Estás seguro de que deseas eliminar este producto? Esta acción no se puede deshacer.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="cancelDelete">Cancelar</button>
+        <button class="btn btn-danger" id="confirmDelete">
+          <i class="fas fa-trash"></i> Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

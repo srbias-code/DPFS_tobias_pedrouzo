@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - Aurora Clothing</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="/">Aurora</a>
+            </div>
+            <div class="nav-links">
+                <a href="/">Inicio</a>
+                <a href="/products">Productos</a>
+                <a href="#">Novedades</a>
+                <a href="#">Ofertas</a>
+            </div>
+            <div class="nav-actions">
+                <a href="/login" class="btn-login">Iniciar Sesión</a>
+                <a href="/register" class="btn-register">Registrarse</a>
+                <a href="/cart" class="cart-icon active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">2</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="cart-container">
+        <div class="cart-header">
+            <h1>Tu Carrito</h1>
+            <div class="cart-steps">
+                <div class="step active">
+                    <span class="step-number">1</span>
+                    <span class="step-text">Carrito</span>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-text">Envío</span>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-text">Pago</span>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-text">Confirmación</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-content">
+            <div class="cart-items">
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="/images/products/product1.jpg" alt="Camiseta Básica">
+                    </div>
+                    <div class="item-details">
+                        <h3>Camiseta Básica</h3>
+                        <p class="item-sku">SKU: AUR001</p>
+                        <div class="item-attributes">
+                            <span class="attribute">Color: <strong>Negro</strong></span>
+                            <span class="attribute">Talla: <strong>M</strong></span>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn-remove">Eliminar</button>
+                            <button class="btn-wishlist">Guardar para después</button>
+                        </div>
+                    </div>
+                    <div class="item-quantity">
+                        <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                        <input type="number" value="1" min="1" class="quantity-input">
+                        <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                    </div>
+                    <div class="item-price">
+                        <span class="current-price">$49.99</span>
+                        <span class="original-price">$59.99</span>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="/images/products/product2.jpg" alt="Pantalón Vaquero">
+                    </div>
+                    <div class="item-details">
+                        <h3>Pantalón Vaquero</h3>
+                        <p class="item-sku">SKU: AUR015</p>
+                        <div class="item-attributes">
+                            <span class="attribute">Color: <strong>Azul</strong></span>
+                            <span class="attribute">Talla: <strong>32/32</strong></span>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn-remove">Eliminar</button>
+                            <button class="btn-wishlist">Guardar para después</button>
+                        </div>
+                    </div>
+                    <div class="item-quantity">
+                        <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                        <input type="number" value="1" min="1" class="quantity-input">
+                        <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                    </div>
+                    <div class="item-price">
+                        <span class="current-price">$89.99</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <h2>Resumen del Pedido</h2>
+                <div class="summary-row">
+                    <span>Subtotal (2 productos)</span>
+                    <span>$139.98</span>
+                </div>
+                <div class="summary-row">
+                    <span>Envío</span>
+                    <span class="free-shipping">¡Gratis!</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>$139.98</span>
+                </div>
+                <p class="shipping-info">
+                    <i class="fas fa-truck"></i> ¡Envío gratis en pedidos superiores a $10.000!
+                </p>
+                <button class="btn-checkout">Proceder al Pago</button>
+                
+                <div class="secure-checkout">
+                    <i class="fas fa-lock"></i>
+                    <span>Pago seguro y encriptado</span>
+                </div>
+                
+                <div class="payment-methods">
+                    <img src="/images/payment/visa.png" alt="Visa">
+                    <img src="/images/payment/mastercard.png" alt="Mastercard">
+                    <img src="/images/payment/amex.png" alt="American Express">
+                    <img src="/images/payment/paypal.png" alt="PayPal">
+                </div>
+                
+                <div class="discount-code">
+                    <h3>¿Tienes un código de descuento?</h3>
+                    <div class="discount-input">
+                        <input type="text" placeholder="Ingresa tu código">
+                        <button>Aplicar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cart-recommendations">
+            <h2>También te puede interesar</h2>
+            <div class="recommendations-grid">
+                <!-- Recommended products will be dynamically inserted here by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SOBRE NOSOTROS</h3>
+                <p>Aurora es tu tienda de moda online con las últimas tendencias en ropa y accesorios.</p>
+            </div>
+            <div class="footer-section">
+                <h3>CONTACTO</h3>
+                <p>Email: info@aurora.com</p>
+                <p>Teléfono: +54 11 1234-5678</p>
+            </div>
+            <div class="footer-section">
+                <h3>SÍGUENOS</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Aurora Clothing. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Update quantity function
+        function updateQuantity(button, change) {
+            const input = button.parentElement.querySelector('.quantity-input');
+            let value = parseInt(input.value) + change;
+            
+            // Ensure quantity doesn't go below 1
+            if (value < 1) value = 1;
+            
+            input.value = value;
+            updateCartTotal();
+        }
+        
+        // Update cart total function
+        function updateCartTotal() {
+            // This would be implemented to update the cart total
+            // based on quantities and prices
+            console.log('Updating cart total...');
+        }
+        
+        // Remove item from cart
+        document.querySelectorAll('.btn-remove').forEach(button => {
+            button.addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que quieres eliminar este artículo del carrito?')) {
+                    this.closest('.cart-item').remove();
+                    updateCartTotal();
+                }
+            });
+        });
+        
+        // Save for later
+        document.querySelectorAll('.btn-wishlist').forEach(button => {
+            button.addEventListener('click', function() {
+                const item = this.closest('.cart-item');
+                // Here you would typically move the item to a wishlist
+                alert('Artículo guardado para más tarde');
+                item.remove();
+                updateCartTotal();
+            });
+        });
+        
+        // Quantity input validation
+        document.querySelectorAll('.quantity-input').forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.value < 1) this.value = 1;
+                updateCartTotal();
+            });
+        });
+        
+        // Checkout button
+        document.querySelector('.btn-checkout').addEventListener('click', function() {
+            // Here you would typically redirect to the checkout page
+            alert('Procesando al pago...');
+            // window.location.href = '/checkout';
+        });
+    </script>
+</body>
+</html>

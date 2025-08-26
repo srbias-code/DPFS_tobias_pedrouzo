@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Aurora Clothing</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/product-list.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="/">Aurora</a>
+            </div>
+            <div class="nav-links">
+                <a href="/">Inicio</a>
+                <a href="/products" class="active">Productos</a>
+                <a href="#">Novedades</a>
+                <a href="#">Ofertas</a>
+            </div>
+            <div class="nav-actions">
+                <a href="/login" class="btn-login">Iniciar Sesión</a>
+                <a href="/register" class="btn-register">Registrarse</a>
+                <a href="/cart" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="products-container">
+        <h1>Nuestros Productos</h1>
+        
+        <div class="filters">
+            <div class="filter-section">
+                <label for="category">Categoría:</label>
+                <select id="category">
+                    <option value="all">Todas</option>
+                    <option value="women">Mujer</option>
+                    <option value="men">Hombre</option>
+                    <option value="kids">Niños</option>
+                </select>
+            </div>
+            <div class="filter-section">
+                <label for="sort">Ordenar por:</label>
+                <select id="sort">
+                    <option value="newest">Más recientes</option>
+                    <option value="price-asc">Precio: menor a mayor</option>
+                    <option value="price-desc">Precio: mayor a menor</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            <!-- Product cards will be dynamically inserted here by JavaScript -->
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SOBRE NOSOTROS</h3>
+                <p>Aurora es tu tienda de moda online con las últimas tendencias en ropa y accesorios.</p>
+            </div>
+            <div class="footer-section">
+                <h3>CONTACTO</h3>
+                <p>Email: info@aurora.com</p>
+                <p>Teléfono: +54 11 1234-5678</p>
+            </div>
+            <div class="footer-section">
+                <h3>SÍGUENOS</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Aurora Clothing. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="/js/products.js"></script>
+</body>
+</html>

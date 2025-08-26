@@ -1,0 +1,21 @@
+{
+  "development": {
+    "dialect": "sqlite",
+    "storage": "./database/aurora.sqlite",
+    "logging": false
+  },
+  "test": {
+    "dialect": "sqlite",
+    "storage": "./database/test.sqlite",
+    "logging": false
+  },
+  "production": {
+    "username": "root",
+    "password": "yourpassword",
+    "database": "aurora_production",
+    "host": "127.0.0.1",
+    "dialect": "mysql",
+    "operatorsAliases": false,
+    "logging": false
+  }
+}
